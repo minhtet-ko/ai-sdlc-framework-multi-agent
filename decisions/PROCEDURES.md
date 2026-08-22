@@ -21,15 +21,15 @@ When a significant decision, pattern, or constraint emerges:
 
 5. If the `**Completeness assessment**:` line in `### Current State` in `CLAUDE.md` is in active form, flip its marker to `stale (design changed since)` (Current State Protocol rule 2).
 
-### Human involvement vocabulary
+### User involvement vocabulary
 
-Use these values in the `*.history.md` file:
+Use these values in the `*.history.md` file. The **user** is the principal steering the project — a human or a supervising AI agent; the **agent** is the executor applying these instructions.
 
 | Value | Meaning |
 |-------|---------|
-| `human-decided` | Human made the decision; AI had no significant role |
-| `ai-proposed/human-approved` | AI proposed; human explicitly approved |
-| `ai-proposed/auto-accepted` | AI proposed and recorded without explicit human approval |
+| `user-decided` | The user made the decision; the agent had no significant role |
+| `ai-proposed/user-approved` | The agent proposed; the user explicitly approved |
+| `ai-proposed/auto-accepted` | The agent proposed and recorded without explicit user approval |
 
 ---
 

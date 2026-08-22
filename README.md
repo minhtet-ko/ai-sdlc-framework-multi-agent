@@ -1,15 +1,15 @@
 # AI SDLC Scaffold
 
-A repository template for **AI-first software development** with [Claude Code](https://claude.ai/code) that organizes the entire software development lifecycle (SDLC) into four phases — Specification, Design, Code, Deploy — each with folder structure, artifacts, and agent instructions that encode what to check, when to check it, and what to do, so that all project knowledge lives inside the repository and a human can supervise at a high level.
+A repository template for **AI-first software development** with [Claude Code](https://claude.ai/code) that organizes the entire software development lifecycle (SDLC) into four phases — Specification, Design, Code, Deploy — each with folder structure, artifacts, and agent instructions that encode what to check, when to check it, and what to do, so that all project knowledge lives inside the repository and the user — a human or a supervising AI agent — can supervise at a high level.
 
 It is not a tool, a library, or an application. It is a **starting scaffold** — you clone or copy it, then fill it in as your real project takes shape.
 
 The scaffold is built on four core principles:
 
-1. **AI-first development model** — designed for AI agents doing the work while a human supervises, defines specification, and steers direction.
+1. **AI-first development model** — designed for AI agents doing the work while a user (human or supervising AI agent) supervises, defines specification, and steers direction.
 2. **Everything-in-repo** — specification, requirements, architecture, decisions, and task tracking all live alongside the source code, versioned and always accessible to agents without external tools.
 3. **Context-window efficiency** — hierarchical instructions, two-file decision records, and phase-level indexes minimize how many tokens an agent must load.
-4. **Decision capture, not suppression** — agents decide autonomously within established patterns; all decisions are recorded in the repository for human review and consistency.
+4. **Decision capture, not suppression** — agents decide autonomously within established patterns; all decisions are recorded in the repository for user review and consistency.
 
 > For a deeper discussion of the rationale, core principles, and design choices see [`RATIONALE.md`](RATIONALE.md).
 
@@ -148,7 +148,7 @@ Claude skills automate each phase of the lifecycle. Type `/skill-name` in Claude
 ```
 /SDLC-init                  ← set up project
 /SDLC-elicit                ← define stakeholders, goals, requirements
-                            ← human approves artifacts (Draft → Approved)
+                            ← the user approves artifacts (Draft → Approved)
 /SDLC-design                ← draft architecture, data model, API design
 /SDLC-decompose             ← identify components, create directories
 /SDLC-implementation-plan   ← generate task backlog

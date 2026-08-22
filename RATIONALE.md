@@ -8,13 +8,13 @@ It is not a tool, a library, or an application. It is a **starting scaffold** �
 
 ## Core Principles
 
-1. **AI-first development model.** The scaffold is designed for a scenario where AI agents do the development work and a human supervises at a high level. The human steers direction, reviews important decisions, and defines specification — assisted by agents that facilitate the process, surface gaps, and flag inconsistencies. The human does not write code. Some structural choices are deliberately optimized for agent consumption over human ergonomics.
+1. **AI-first development model.** The scaffold is designed for a scenario where AI agents do the development work and a user supervises at a high level. The user — a human, or a supervising AI agent in fully automated teams — steers direction, reviews important decisions, and defines specification, assisted by agents that facilitate the process, surface gaps, and flag inconsistencies. The user does not write code. Some structural choices are deliberately optimized for agent consumption over human ergonomics.
 
 2. **Everything-in-repo.** Every artifact that explains the software — goals, requirements, assumptions, constraints, design, decisions, task tracking — lives alongside the source code, version-controlled and always accessible. This gives agents the full context that human developers would normally carry in their heads or scattered across external tools.
 
 3. **Context-window efficiency.** The scaffold is structured to minimize how many tokens an AI agent must load to do its job. This drives several design choices: hierarchical instruction files, separation of decision history from active records, phase-level indexes with trigger conditions.
 
-4. **Decision capture, not decision suppression.** AI agents are increasingly capable autonomous decision-makers. Rather than preventing them from deciding, the scaffold ensures decisions are *recorded in the repository* — not lost in reasoning tokens. This enables human review, consistency enforcement, and documentation. The system distinguishes decisions that require human approval from those an agent can auto-accept, and this boundary is expected to shift as agent capabilities advance.
+4. **Decision capture, not decision suppression.** AI agents are increasingly capable autonomous decision-makers. Rather than preventing them from deciding, the scaffold ensures decisions are *recorded in the repository* — not lost in reasoning tokens. This enables user review, consistency enforcement, and documentation. The system distinguishes decisions that require the user's approval from those an agent can auto-accept, and this boundary is expected to shift as agent capabilities advance.
 
 ## The Core Problem It Solves
 
@@ -39,7 +39,7 @@ The scaffold's AI guidance is split into three complementary layers:
 
 This three-layer separation matters for context-window efficiency. Instruction files are loaded automatically and must stay small. Skills can be large and detailed because they are loaded only when invoked. Artifacts grow with the project but are accessed selectively through indexes. Cross-cutting rules (like traceability maintenance or status downgrade on modification) live in the always-visible instruction layer, so they are enforced even when the agent is operating outside a skill.
 
-**For humans**, the same files create a self-documenting project where every decision is traceable from business goal to deployed code. The traceability chain is useful for human review even though the primary audience is agents.
+**For human readers**, the same files create a self-documenting project where every decision is traceable from business goal to deployed code. The traceability chain is useful for review even though the primary audience is agents.
 
 ## How It Is Organized
 
@@ -85,11 +85,11 @@ Every significant decision produces two files:
 - `DEC-kebab-name.md` — the active record: what was decided and how to enforce it (optimized for AI agent consumption during normal work)
 - `DEC-kebab-name.history.md` — the audit trail: what alternatives were considered, who decided, and a changelog (read only when evaluating or changing the decision)
 
-### Human Involvement Taxonomy
+### User Involvement Taxonomy
 
-Each decision records *how* it was made, on a spectrum from `human-decided` to `ai-proposed/auto-accepted`. This serves multiple purposes:
-- Lets the human supervisor prioritize review effort on AI-originated decisions
-- Tracks the evolving boundary between human and agent authority
+Each decision records *how* it was made, on a spectrum from `user-decided` to `ai-proposed/auto-accepted`. This serves multiple purposes:
+- Lets the supervising user prioritize review effort on agent-originated decisions
+- Tracks the evolving boundary between user and agent authority
 - Enables future relaxation of review requirements as agent capabilities improve
 
 ### Traceability Chain
@@ -118,9 +118,9 @@ Advisory checklists define minimum preconditions for advancing between phases (e
 ### Artifact Status Lifecycle
 
 All artifacts with a Status field follow a defined lifecycle with explicit transition rules:
-- **Draft → Approved**: only a human can approve
+- **Draft → Approved**: only the user can approve
 - **Approved → Implemented**: the agent marks this when all linked tasks reach Done
-- **Any → Deprecated**: only a human can deprecate; the agent proposes and waits for approval
+- **Any → Deprecated**: only the user can deprecate; the agent proposes and waits for approval
 
 ## What the Scaffold Provides Out of the Box
 

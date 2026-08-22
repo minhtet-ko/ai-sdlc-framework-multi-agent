@@ -57,7 +57,7 @@ All changes to this repository are made by AI agents following these instruction
 - **Free-prompting** (agent work outside a skill) carries risk: an agent acting in a context a skill covers, without following that skill's procedures (see Cross-Skill Artifact Procedures below), can introduce inconsistencies. Prefer invoking the skill; otherwise follow its procedures.
 - **AI tools unaware of these instructions** (e.g., a dependency-update bot) can introduce inconsistencies, even severe ones — one non-exhaustive example: violating a recorded constraint about the very dependency versions to use. Avoid them, or route their output through an agent that checks it against constraints and decisions before it lands.
 - **Recurring procedures deserve skills**: when the project's development calls for a procedure that will be repeated and is not covered by the existing skills, codify it as a new dedicated skill that integrates organically with the existing ones — considering the existing rules and indications (the Current State Protocol, the phase gates, the cross-skill procedures, the shared procedures in `.claude/skills/shared/`).
-- **Human manual editing must never happen**: it too easily introduces inconsistencies or breaks the rules, and it defeats the tracking system (decision histories, implementation logs, Current State). If a manual edit happens anyway, run `/SDLC-validate`: it helps by detecting many structural inconsistencies and suggesting where corrections belong, but it cannot catch every possible kind of damage — review the edit's effects yourself.
+- **Manual editing must never happen**: direct edits that bypass these instructions (e.g., a human editing files by hand) too easily introduce inconsistencies or break the rules, and they defeat the tracking system (decision histories, implementation logs, Current State). If a manual edit happens anyway, run `/SDLC-validate`: it helps by detecting many structural inconsistencies and suggesting where corrections belong, but it cannot catch every possible kind of damage — review the edit's effects yourself.
 
 ---
 
@@ -130,7 +130,7 @@ All artifact IDs use the pattern `PREFIX-kebab-name` — a type prefix followed 
 
 ### Phase indexes
 
-Every `CLAUDE.<phase>.md` file contains index tables listing the artifacts in that phase. Each index must include a **File column** with a relative link to the artifact file, so that AI agents can discover the file name and human reviewers can navigate easily.
+Every `CLAUDE.<phase>.md` file contains index tables listing the artifacts in that phase. Each index must include a **File column** with a relative link to the artifact file, so that AI agents can discover the file name and reviewers can navigate easily.
 
 ---
 
@@ -140,7 +140,7 @@ AI agents operate autonomously within development tasks. For project-level decis
 
 | Tier | When | Agent behavior |
 |------|------|----------------|
-| **Always ask** | Conflict resolution, design gaps, decision deprecation/supersession, phase gate advancement | Stop, present options, wait for human approval |
+| **Always ask** | Conflict resolution, design gaps, decision deprecation/supersession, phase gate advancement | Stop, present options, wait for user approval |
 | **Ask first time, then follow precedent** | Naming conventions, error handling patterns, test structure | Ask once, record the decision, apply consistently afterward |
 | **Decide and record** | Routine implementation choices within established patterns | Decide autonomously, record in the appropriate artifact |
 

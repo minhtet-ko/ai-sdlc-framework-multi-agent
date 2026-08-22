@@ -26,20 +26,20 @@ This phase defines **what** we're building and **why**. Focus on clarity, measur
 **Stakeholders**: ask who uses, funds, operates, or is affected by the system. Record influence level honestly — it drives conflict resolution. Add entries to [`stakeholders.md`](stakeholders.md).
 
 **Goals**: decompose vague ideas into concrete, measurable outcomes. Use MoSCoW priority consistently.
-Status lifecycle: `Draft → Approved → Achieved → Deprecated`. Only a human can approve or deprecate. When all linked requirements reach `Implemented`, the agent reviews the success criteria and proposes `Achieved` — set only after user confirmation (status-propagation step of `/SDLC-execute-task`).
+Status lifecycle: `Draft → Approved → Achieved → Deprecated`. Only the user can approve or deprecate. When all linked requirements reach `Implemented`, the agent reviews the success criteria and proposes `Achieved` — set only after user confirmation (status-propagation step of `/SDLC-execute-task`).
 
 **User Stories**: use "As a [role], I want [capability], so that [benefit]." The role is a plain role name (not an STK id); it must be traceable to existing stakeholders via the `Source stakeholder` field (one or more STK ids), with no fixed cardinality in either direction. Acceptance criteria at the story level are high-level; detailed criteria live in requirements.
-Status lifecycle: `Draft → Approved → Implemented → Deprecated`. Only a human can approve or deprecate. The agent marks `Implemented` when all linked requirements reach `Implemented` (automated by the status-propagation step of `/SDLC-execute-task`).
+Status lifecycle: `Draft → Approved → Implemented → Deprecated`. Only the user can approve or deprecate. The agent marks `Implemented` when all linked requirements reach `Implemented` (automated by the status-propagation step of `/SDLC-execute-task`).
 
 **Requirements**: use clear, testable language (not "should be fast" — use "response time < 200ms at p95"). Choose the correct requirement class.
 Requirement classes: `REQ-F` Functional, `REQ-PERF` Performance, `REQ-SEC` Security, `REQ-REL` Reliability, `REQ-USA` Usability, `REQ-MNT` Maintainability, `REQ-PORT` Portability, `REQ-SCA` Scalability, `REQ-COMP` Compliance.
-Status lifecycle: `Draft → Approved → Implemented → Deprecated`. Only a human can approve or deprecate. The agent marks `Implemented` when all linked tasks reach Done (automated by the status-propagation step of `/SDLC-execute-task`).
+Status lifecycle: `Draft → Approved → Implemented → Deprecated`. Only the user can approve or deprecate. The agent marks `Implemented` when all linked tasks reach Done (automated by the status-propagation step of `/SDLC-execute-task`).
 
 **Assumptions**: always record the risk level (what happens if wrong?) and a verification plan when possible.
-Status lifecycle: `Unverified → Verified | Invalidated`. The agent marks `Verified` when the verification plan confirms the assumption. Only a human can mark `Invalidated` (triggers impact analysis on dependent artifacts).
+Status lifecycle: `Unverified → Verified | Invalidated`. The agent marks `Verified` when the verification plan confirms the assumption. Only the user can mark `Invalidated` (triggers impact analysis on dependent artifacts).
 
 **Constraints**: consider technical (platforms, dependencies), business (budget, timeline, team size), and operational (hosting, compliance) categories.
-Status lifecycle: `Active → Lifted`. Only a human can lift a constraint.
+Status lifecycle: `Active → Lifted`. Only the user can lift a constraint.
 
 ### Conflict resolution
 

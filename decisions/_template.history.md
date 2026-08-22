@@ -19,9 +19,9 @@
 What tipped the balance toward the chosen option.
 Trade-offs explicitly accepted. Conditions that would invalidate this reasoning.
 
-## Human involvement
+## User involvement
 
-**Type**: [see vocabulary in `PROCEDURES.md`](PROCEDURES.md#human-involvement-vocabulary)
+**Type**: [see vocabulary in `PROCEDURES.md`](PROCEDURES.md#user-involvement-vocabulary)
 
 **Notes**: [optional — who was involved, any dissent, caveats]
 
