@@ -131,7 +131,7 @@ Go beyond the task description to understand the task's **actual purpose** in th
 
 #### 3. Review Design Documents
 
-Read relevant design documents in `2-design/` — at minimum the ones that cover the area being implemented (architecture, data model, API design). Understand the intended design for this task.
+Read the relevant design documents, selected via the Design Documents Index in `2-design/CLAUDE.design.md` — at minimum the ones that cover the area being implemented. Understand the intended design for this task.
 
 #### 4. Check Applicable Decisions
 

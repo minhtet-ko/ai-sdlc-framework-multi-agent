@@ -21,7 +21,7 @@ Before doing anything else, read the `**Phase**:` field of the `### Current Stat
 
 4. **`Code` with no tasks yet** (`3-code/tasks.md` contains only the template) — this is the expected entry point. Evaluate prerequisites:
 
-   - **(a)** All design documents are drafted or `N/A` and components are identified — re-verify the two corresponding Design → Code preconditions via the "How to verify" column of the Phase Gates table in `CLAUDE.md` (the gate was already crossed, but the state may have drifted)
+   - **(a)** All design documents are drafted and components are identified — re-verify the two corresponding Design → Code preconditions via the "How to verify" column of the Phase Gates table in `CLAUDE.md` (the gate was already crossed, but the state may have drifted)
    - **(b)** `3-code/tasks.md` has no tasks yet (only the template)
 
    Then:
@@ -38,7 +38,7 @@ Read the following files — all are required context for planning:
 1. **Goals** — read every `GOAL-*.md` file in `1-spec/goals/`. Extract each goal's title, priority, status, and **Success Criteria** checkboxes. Only consider goals with `Status: Approved`.
 2. **Requirements** — read every `REQ-*.md` file in `1-spec/requirements/`. Note their type (Functional, Performance, Security, etc.), status, priority, and linked goals/stories. Planning targets requirements with `Status: Approved`; `Deprecated` ones are excluded, and `Implemented` ones need no new tasks unless the user asks. **If any requirement is still `Draft`, stop and surface the list to the user before any analysis**: recommend approving them first (reviewing them via `/SDLC-elicit`), and offer the alternative of overriding the check and planning with the Draft requirements included. Proceed only after the user chooses.
 3. **Constraints** — read every `CON-*.md` file in `1-spec/constraints/`.
-4. **Design documents** — read `2-design/architecture.md`, `2-design/data-model.md`, and `2-design/api-design.md`.
+4. **Design documents** — read every document listed in the Design Documents Index in `2-design/CLAUDE.design.md`.
 5. **Decisions** — read every `DEC-*.md` file in `decisions/` (active records only, not `.history.md`).
 6. **Code phase instructions** — read `3-code/CLAUDE.code.md`.
 7. **Components** — read every component `CLAUDE.md` in `3-code/*/`.

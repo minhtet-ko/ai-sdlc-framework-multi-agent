@@ -61,7 +61,7 @@ A decision should be deprecated when no longer relevant, or superseded when a ne
 
    **In both cases:** if the `**Completeness assessment**:` line in `### Current State` in `CLAUDE.md` is in active form, flip its marker to `stale (design changed since)` (Current State Protocol rule 2).
 
-6. **Check design documents for impact**: search `2-design/architecture.md`, `2-design/data-model.md`, and `2-design/api-design.md` for references to the retired decision.
+6. **Check design documents for impact**: search the documents listed in the Design Documents Index in `2-design/CLAUDE.design.md` for references to the retired decision.
    - If references are found, list the affected sections and give a brief assessment of the likely impact.
    - If you are already operating within the `/SDLC-design` skill, proceed with proposing the design updates.
    - Otherwise, do **not** modify design documents here — design changes require the full context of the `/SDLC-design` skill. Recommend the user run `/SDLC-design` to apply the necessary updates.

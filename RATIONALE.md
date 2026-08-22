@@ -48,7 +48,7 @@ The project is divided into four sequential phases, each in its own directory:
 | Phase | Purpose |
 |---|---|
 | **1-spec** | Capture *what* to build and *why*: stakeholders, goals, user stories, requirements, assumptions, constraints |
-| **2-design** | Define *how* to build it: architecture, data model, API design, and formal decision records |
+| **2-design** | Define *how* to build it: the architecture plus a project-defined set of design documents, and formal decision records |
 | **3-code** | Build it: starts with component decomposition and implementation planning, then source code, tests, and a task tracker linked to requirements |
 | **4-deploy** | Ship and operate it: infrastructure-as-code, deployment scripts, runbooks |
 
@@ -131,5 +131,5 @@ All artifacts with a Status field follow a defined lifecycle with explicit trans
 - File templates for every artifact type (goals, user stories, requirements, assumptions, constraints, decisions, runbooks)
 - Phase gates and artifact status lifecycle
 - A task tracker linked to requirements
-- Stub files for all referenced design documents (architecture, data model, API design)
+- A mandatory architecture stub plus a template for the project-defined design documents (selected per project during design work)
 - A `.gitignore` with technology-agnostic defaults

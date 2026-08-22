@@ -1,6 +1,6 @@
 ---
 name: SDLC-design
-description: Draft or update design documents based on approved specification. Use when translating requirements into technical specifications. Covers architecture, data model, API design, and design completeness assessment.
+description: Draft or update design documents based on approved specification. Use when translating requirements into technical specifications. Covers the selection of the project's design-document set, the architecture, the other design documents, and the design completeness assessment.
 ---
 
 ## Instructions
@@ -40,8 +40,8 @@ The goal of this phase is to produce the **simplest design that makes every appr
 
 Before doing anything else, determine what already exists:
 
-- Read `2-design/architecture.md`, `2-design/data-model.md`, and `2-design/api-design.md` to understand what design work has been done.
-- Summarize the current design state to the user: which documents exist, which are empty or incomplete, and what the logical next step is.
+- Read the Design Documents Index in `2-design/CLAUDE.design.md` and the documents it lists to understand what design work has been done.
+- Summarize the current design state to the user: which documents are listed, their statuses, and what the logical next step is (including selecting the design surface, if not yet done).
 
 #### 2. Load Specification Artifacts
 
@@ -57,29 +57,44 @@ Read **only the index tables** in `1-spec/CLAUDE.spec.md` — do **not** open in
 
 **Flag draft artifacts**: if any requirements or user stories relevant to the current design work are still in `Draft` status, warn the user before proceeding. Draft artifacts may change, and designing against them introduces risk.
 
-#### 3. Build the Simplest Satisfying Design
+#### 3. Select the Design Surface
 
-Follow this progression — each step builds on the previous one. At every step, apply the Design Principle: include only what is needed to satisfy approved requirements and respect constraints.
+If the Design Documents Index in `2-design/CLAUDE.design.md` lists only `architecture.md`, the design surface has not been selected yet: propose the additional documents this project needs, inferred from the project description, requirements, and constraints. Suggestions by project characteristics (indicative, not exhaustive):
 
-**a. Architecture** (`2-design/architecture.md`)
+| Project characteristics | Suggested documents |
+|-------------------------|---------------------|
+| Persistent or complex data | `data-model.md` |
+| Network/service interfaces | `api-design.md` |
+| Command-line surface | `command-interface.md` |
+| Significant user interface | `ux-design.md` (screens, UX flows, interaction patterns) |
+| Inter-process or inter-machine protocols | `protocol-design.md` |
+| Security-sensitive scope | `security-design.md` |
+| Games or content-heavy products | `game-systems.md`, `content-pipeline.md` |
+| ML models or training | `model-design.md`, `training-design.md`, `evaluation-design.md`, plus data documents |
+| Hardware interaction | `hardware-interfaces.md`, `resource-budgets.md` |
+
+Present the proposed set with a one-line purpose per document, and **wait for user approval** — the user may add, remove, or rename documents. After approval, create each document from `2-design/_template.md` (Status `Stub`) and add its row to the Design Documents Index.
+
+The set is not fixed forever: when later work reveals a missing concern, propose an addition; when a listed document turns out to be unnecessary, propose removing its row and deleting the file. Both are design changes requiring user confirmation.
+
+#### 4. Build the Simplest Satisfying Design
+
+Start from the architecture — it grounds everything else. At every step, apply the Design Principle: include only what is needed to satisfy approved requirements and respect constraints.
+
+**Architecture** (`2-design/architecture.md`, always first)
 - Define the system's components and their responsibilities.
 - Document component interactions using Mermaid diagrams.
 - Reference requirements by ID (e.g., `REQ-F-search-by-name`) for traceability.
 
-**b. Data Model** (`2-design/data-model.md`)
-- Define the minimal data structures needed to support the architecture. Avoid entities or relationships not required by any approved requirement.
-- Document types, relationships, and lifecycle (creation, updates, deletion).
-- Align with component responsibilities established in the architecture.
+**Every other document in the Design Documents Index**, in dependency order (documents that others build on come first):
+- Cover only what is needed by approved requirements and the architecture — avoid speculative design for features not backed by requirements.
+- Follow the established conventions of the document's concern (e.g., REST or RPC conventions for network APIs, POSIX conventions for CLI surfaces, platform conventions for UX) or document deviations.
+- Define contracts precisely enough to implement against: formats, error handling, lifecycles, budgets — whatever "contract" means for the concern.
+- Align with the component responsibilities established in the architecture.
 
-**c. Interface Design** (`2-design/api-design.md`)
-- Define only the endpoints and contracts needed by the components and user stories. Avoid speculative APIs for features not backed by approved requirements.
-- Follow REST conventions or document deviations.
-- Define request/response formats, error handling, and status codes.
-- Consider versioning strategy if the API may evolve.
+The user does not have to complete all documents in a single session. Work on whichever document the current state of the design surface makes most urgent — the architecture first if not yet drafted.
 
-The user does not have to complete all three documents in a single session. If the architecture is not yet defined, start there. If the architecture exists but the data model is missing, start with the data model, and so on.
-
-#### 4. Verify Requirement and Constraint Coverage
+#### 5. Verify Requirement and Constraint Coverage
 
 Before presenting the draft, cross-reference the design against approved requirements **and** constraints:
 
@@ -91,13 +106,13 @@ Before presenting the draft, cross-reference the design against approved require
 
 This verification applies to whatever document(s) are being drafted in the current session, not necessarily all three at once.
 
-#### 5. Present and Write
+#### 6. Present and Write
 
 - **Present the draft** to the user for review before writing. Highlight:
   - The coverage verification results (which requirements are addressed, which are not)
   - Design trade-offs made
 - **After user approval**, write the document.
-- **Maintain the document's `**Status**:` field** in the same operation: `Draft` while content is in progress; `Approved (YYYY-MM-DD)` only when the user explicitly approves the document as complete for its scope; `N/A (reason)` if the user declares the document not applicable to the project (an `N/A` document counts as complete for the Design → Code gate).
+- **Maintain the document's `**Status**:` field and its row in the Design Documents Index** in the same operation: `Draft` while content is in progress; `Approved (YYYY-MM-DD)` only when the user explicitly approves the document as complete for its scope.
 
 ### Modifying Existing Design Documents
 
@@ -115,7 +130,7 @@ This skill can assess the overall readiness of the design phase. When the user r
 
 #### 1. Document Completeness
 
-Check each document's `**Status**:` field: `Stub` documents are missing; `N/A` documents count as complete (verify the recorded reason still holds); for `Draft` and `Approved` documents, assess whether they cover the scope implied by the architecture (e.g., if the architecture defines three components, does the API design define endpoints for all three?).
+For each document in the Design Documents Index: `Stub` means selected but not yet drafted; for `Draft` and `Approved` documents, assess whether they cover the scope implied by the architecture (e.g., if the architecture defines three components, does the interface design cover all three?). Also assess whether the selected set still fits the project — a requirement implying a design concern with no corresponding document is a gap — and whether any document has outgrown its high-level scope and should be split into sub-documents (see Document Granularity in `2-design/CLAUDE.design.md`).
 
 #### 2. Requirement Coverage
 
@@ -171,9 +186,8 @@ Decisions must be captured whenever the user shapes the design — not only when
 
 After completing a design action, suggest relevant follow-up work:
 
-- **After drafting architecture**: suggest data model implications (entities and relationships implied by the components), potential decisions to record (technology choices, component boundaries), and constraints to verify against the proposed structure.
-- **After drafting data model**: suggest API implications (endpoints the data structures imply), and flag any architecture assumptions that the data model reveals.
-- **After drafting API design**: suggest integration or security decisions that may need recording, and cross-check against user stories for completeness.
+- **After drafting the architecture**: suggest which selected documents the components imply working on first, potential decisions to record (technology choices, component boundaries), and constraints to verify against the proposed structure.
+- **After drafting any other design document**: suggest implications for the other documents in the index (e.g., data structures implying interface contracts), flag architecture assumptions it reveals, and cross-check against user stories for completeness.
 - **After modifying a design document**: flag decisions or other design documents that may be affected by the change.
 
 Present suggestions as options the user can accept, modify, or decline. Do not act on suggestions without explicit user confirmation.
@@ -185,7 +199,7 @@ Present suggestions as options the user can accept, modify, or decline. Do not a
 - After gathering enough information, propose the content and ask for confirmation before writing the file. **Multiple related design sections may be proposed together** in a single batch (e.g., two component descriptions at once, several API endpoints at once). Present each section clearly so the user can approve, modify, or decline them individually.
 - When the user confirms, write the document or section.
 - **After completing an approved action or after the user declines a proposal, briefly summarize what was done, then ask the user how they want to proceed.** Do not jump directly into the next design step.
-- When the user asks for suggestions or is unsure what to do next, use the Proactive Suggestions guidelines above and suggest the next design step based on the progression (architecture → data model → interfaces) and the current state of the design documents.
+- When the user asks for suggestions or is unsure what to do next, use the Proactive Suggestions guidelines above and suggest the next design step based on the Design Documents Index and the current state of its documents.
 - Surface potential conflicts between requirements and design constraints immediately — do not resolve silently. When a design choice impacts multiple documents, note the cross-document implications.
 
 ### Current State Tracking

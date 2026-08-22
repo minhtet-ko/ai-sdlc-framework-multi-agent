@@ -57,10 +57,9 @@ git init && git add -A && git commit -m "Initial scaffold"
 │   └── constraints/                  # CON-kebab-name.md + _template.md
 │
 ├── 2-design/                         # HOW
-│   ├── CLAUDE.design.md              # Phase instructions and decisions index
-│   ├── architecture.md               # System architecture overview
-│   ├── data-model.md                 # Data structures and schemas
-│   └── api-design.md                 # API specifications
+│   ├── CLAUDE.design.md              # Phase instructions, design documents index, decisions index
+│   ├── architecture.md               # System architecture (always present)
+│   └── _template.md                  # Template for the project-defined design documents
 │
 ├── 3-code/                           # BUILD
 │   ├── CLAUDE.code.md                # Phase instructions and component guidelines
@@ -103,7 +102,7 @@ The scaffold starts empty. Project-specific artifacts are created progressively 
 
 - **At project start** (`/SDLC-init`): set the project description in `CLAUDE.md` so agents have the right context from the start.
 - **During the Specification phase** (`/SDLC-elicit`): define stakeholders, goals, constraints, assumptions, user stories, and requirements.
-- **During the Design phase** (`/SDLC-design`): draft architecture, data model, API design. Decisions are recorded as they emerge during design work.
+- **During the Design phase** (`/SDLC-design`): select the project's design-document set (the architecture plus the documents the project's nature calls for — data model, API design, CLI design, UX design, …), then draft them. Decisions are recorded as they emerge during design work.
 - **At the start of the Code phase** (`/SDLC-decompose`, `/SDLC-implementation-plan`): identify components (creating per-component directories under `3-code/`), then generate the task backlog.
 - **During the Code phase** (`/SDLC-execute-task`, `/SDLC-fix`): implement tasks one at a time (each call selects the next pending task by default, or uses any context you provide to pick a specific one, then writes code and tests and updates the task status), or apply bug fixes and ad-hoc changes as they arise.
 
@@ -125,7 +124,7 @@ Claude skills automate each phase of the lifecycle. Type `/skill-name` in Claude
 
 | Skill | Purpose |
 |-------|---------|
-| `/SDLC-design` | Draft or update architecture, data model, or API design documents based on approved requirements. Covers design completeness assessment. References requirements by ID for traceability. |
+| `/SDLC-design` | Select the project's design-document set, then draft or update the architecture and the other design documents based on approved requirements. Covers design completeness assessment. References requirements by ID for traceability. |
 | `/SDLC-decompose` | Identify distinct software components from design artifacts and create per-component directories under `3-code/`. Use when transitioning from Design to Code phase. |
 
 ### Code Phase
@@ -149,7 +148,7 @@ Claude skills automate each phase of the lifecycle. Type `/skill-name` in Claude
 /SDLC-init                  ← set up project
 /SDLC-elicit                ← define stakeholders, goals, requirements
                             ← the user approves artifacts (Draft → Approved)
-/SDLC-design                ← draft architecture, data model, API design
+/SDLC-design                ← select the design-document set, draft the documents
 /SDLC-decompose             ← identify components, create directories
 /SDLC-implementation-plan   ← generate task backlog
 /SDLC-execute-task          ← execute tasks one by one

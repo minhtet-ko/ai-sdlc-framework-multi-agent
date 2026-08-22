@@ -79,11 +79,9 @@ If requirements exist, add a **breakdown by class** (only classes that have at l
 
 | Document | Status |
 |----------|--------|
-| Architecture (`architecture.md`) | Stub / Draft / Approved / N/A |
-| Data Model (`data-model.md`) | Stub / Draft / Approved / N/A |
-| API Design (`api-design.md`) | Stub / Draft / Approved / N/A |
+| (one row per document in the Design Documents Index of `2-design/CLAUDE.design.md`) | (the document's `**Status**:` field) |
 
-Report each document's `**Status**:` field verbatim (including the approval date or N/A reason when present).
+Report each document's `**Status**:` field verbatim (including the approval date when present).
 
 **Decisions**: N active, N deprecated, N superseded
 
@@ -151,9 +149,7 @@ Report counts only. If all checks pass, state "No traceability issues detected".
 **Design → Code**:
 | Precondition | Status |
 |--------------|--------|
-| Architecture drafted or N/A | ✅ / ❌ |
-| Data Model drafted or N/A | ✅ / ❌ |
-| API Design drafted or N/A | ✅ / ❌ |
+| All documents in the Design Documents Index drafted | ✅ / ❌ |
 | Completeness assessment fresh, no open Critical findings | ✅ / ❌ / ⚠️ stale |
 | Components identified (per-component directories in `3-code/`) | ✅ / ❌ |
 

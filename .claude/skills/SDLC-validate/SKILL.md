@@ -12,7 +12,7 @@ You are running a read-only consistency validation over the repository's SDLC ar
 1. Read `CLAUDE.md` — the Current State Protocol, the `### Current State` content, the Phase Gates table, and the artifact naming rules. These are the authorities the checks verify against; do not invent stricter rules than documented.
 2. Read `1-spec/CLAUDE.spec.md` (index tables, status lifecycles), `2-design/CLAUDE.design.md`, `3-code/CLAUDE.code.md`, and `4-deploy/CLAUDE.deploy.md`.
 3. Read `1-spec/stakeholders.md`.
-4. List artifact files, excluding `_template*.md` files: `1-spec/goals/`, `1-spec/user-stories/`, `1-spec/requirements/`, `1-spec/assumptions/`, `1-spec/constraints/`, `decisions/` (also excluding `PROCEDURES.md`), `3-code/*/CLAUDE.md` (component directories), `3-code/tasks.md`, `3-code/implementation-log/`, `4-deploy/runbooks/`.
+4. List artifact files, excluding `_template*.md` files: `1-spec/goals/`, `1-spec/user-stories/`, `1-spec/requirements/`, `1-spec/assumptions/`, `1-spec/constraints/`, `2-design/*.md` (excluding `CLAUDE.design.md`), `decisions/` (also excluding `PROCEDURES.md`), `3-code/*/CLAUDE.md` (component directories), `3-code/tasks.md`, `3-code/implementation-log/`, `4-deploy/runbooks/`.
 5. Open artifact files as required by the checks below.
 
 ### Checks
@@ -21,7 +21,7 @@ Run every check whose subject exists; skip checks whose subject does not exist y
 
 #### 1. Index ↔ file synchronization
 
-- Every artifact file has exactly one row in its index; every index row's File link resolves to an existing file.
+- Every artifact file has exactly one row in its index; every index row's File link resolves to an existing file. This includes the design documents: every `2-design/*.md` (excluding the template and the phase file) has a row in the Design Documents Index and vice versa, and `architecture.md` is always listed.
 - Index metadata (Type, Status, Priority, link columns) matches the fields inside the artifact file.
 - Decision indexes: every `DEC-*.md` with a matching trigger appears in the corresponding phase/component index; no index lists a decision whose Status is `Deprecated` or `Superseded`.
 
@@ -44,7 +44,7 @@ Run every check whose subject exists; skip checks whose subject does not exist y
 - User story `Implemented` ⇒ all its derived requirements are `Implemented`. Goal `Achieved` ⇒ all its Success Criteria checkboxes are ticked.
 - Task `Blocked`, `Cancelled`, or `Decomposed` ⇒ Notes column non-empty (for `Decomposed`, listing the subtask IDs).
 - At most one task `In Progress` — more than one indicates interrupted runs that were never reconciled.
-- Design documents: the `**Status**:` field is one of `Stub`, `Draft`, `Approved (date)`, `N/A (reason)`; `Stub` documents carry no substantive content, while `Draft`/`Approved` documents do.
+- Design documents: the `**Status**:` field matches the vocabulary defined in `2-design/CLAUDE.design.md`; `Stub` documents carry no substantive content, while `Draft`/`Approved` documents do.
 
 #### 5. Traceability orphans
 

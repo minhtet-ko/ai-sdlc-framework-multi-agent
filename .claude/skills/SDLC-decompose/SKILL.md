@@ -17,7 +17,7 @@ Before doing anything else, read the `**Phase**:` field of the `### Current Stat
 
 3. **`Design`** — decomposition would cross the Design → Code phase gate. Recommend running `/SDLC-validate` first: gate evaluation trusts the assessment lines in Current State, and validation verifies their freshness against the actual git history. Then evaluate the Design → Code preconditions from the Phase Gates table in `CLAUDE.md` (using its "How to verify" column), except "Components identified" — that precondition is what this skill establishes — and respond based on the results:
 
-   - **If the design documents are not all drafted or `N/A`** — design is incomplete. **Stop**, list which documents are missing or incomplete, recommend `/SDLC-design` to continue drafting, and do not proceed.
+   - **If the documents in the Design Documents Index are not all drafted** — design is incomplete. **Stop**, list which documents are still `Stub`, recommend `/SDLC-design` to continue drafting, and do not proceed.
    - **If the documents are drafted but the completeness-assessment precondition is not met** (no assessment, stale, or open Critical findings) — **strongly recommend** running a Completeness Assessment via `/SDLC-design` before decomposition. Proceed only if the user explicitly accepts the gaps.
    - **If all evaluated preconditions are met** — inform the user of any remaining Important/Minor findings (non-blocking) and **ask the user to confirm the advancement to the Code phase** (phase gate advancement is an "always ask" action). Proceed with Setup only after confirmation.
 
@@ -27,13 +27,12 @@ Before doing anything else, read the `**Phase**:` field of the `### Current Stat
 
 ### Setup
 
-1. Read `2-design/CLAUDE.design.md` (phase instructions and decisions index).
+1. Read `2-design/CLAUDE.design.md` (phase instructions, Design Documents Index, decisions index).
 2. Read `2-design/architecture.md` — the primary source for component identification.
-3. Read `2-design/api-design.md` — look for communication interfaces between components.
-4. Read `2-design/data-model.md` — understand which components own which data.
-5. Read `3-code/CLAUDE.code.md` — understand the current state of the Components section.
-6. List existing directories under `3-code/` to avoid overwriting existing structure.
-7. Read all the decisions in `decisions/`.
+3. Read every other document listed in the Design Documents Index — interface-describing documents reveal communication boundaries; data-describing documents reveal data ownership.
+4. Read `3-code/CLAUDE.code.md` — understand the current state of the Components section.
+5. List existing directories under `3-code/` to avoid overwriting existing structure.
+6. Read all the decisions in `decisions/`.
 
 ### Component Identification
 
@@ -113,7 +112,7 @@ The component's `CLAUDE.md` file should contain:
 | [DEC-*](../../decisions/DEC-*.md) | ... | ... |
 ```
 
-Do **not** move or restructure existing files in `2-design/`. The shared design documents (`architecture.md`, `data-model.md`, `api-design.md`) remain in their phase directory. Component directories in `3-code/` supplement them with component-specific focus.
+Do **not** move or restructure existing files in `2-design/`. The shared design documents remain in their phase directory. Component directories in `3-code/` supplement them with component-specific focus.
 
 #### 3. Update 3-code/CLAUDE.code.md
 

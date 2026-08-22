@@ -81,7 +81,7 @@ If the user pointed to specific files, start there. Otherwise, use search tools 
 
 #### 3. Review Design Documents
 
-Read relevant design documents in `2-design/` — at minimum the ones that cover the area being modified (architecture, data model, API design). Understand the intended design so you can assess whether the fix aligns with it or introduces a divergence.
+Read the relevant design documents, selected via the Design Documents Index in `2-design/CLAUDE.design.md` — at minimum the ones that cover the area being modified. Understand the intended design so you can assess whether the fix aligns with it or introduces a divergence.
 
 #### 4. Check Applicable Decisions
 
