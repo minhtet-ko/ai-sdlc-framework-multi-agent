@@ -50,6 +50,17 @@ Maintenance rules — they apply to **every** artifact change, whether performed
 
 ---
 
+## Working Agreement
+
+All changes to this repository are made by AI agents following these instructions — ideally through the skills, which encode the full procedures.
+
+- **Free-prompting** (agent work outside a skill) carries risk: an agent acting in a context a skill covers, without following that skill's procedures (see Cross-Skill Artifact Procedures below), can introduce inconsistencies. Prefer invoking the skill; otherwise follow its procedures.
+- **AI tools unaware of these instructions** (e.g., a dependency-update bot) can introduce inconsistencies, even severe ones — one non-exhaustive example: violating a recorded constraint about the very dependency versions to use. Avoid them, or route their output through an agent that checks it against constraints and decisions before it lands.
+- **Recurring procedures deserve skills**: when the project's development calls for a procedure that will be repeated and is not covered by the existing skills, codify it as a new dedicated skill that integrates organically with the existing ones — considering the existing rules and indications (the Current State Protocol, the phase gates, the cross-skill procedures, the shared procedures in `.claude/skills/shared/`).
+- **Human manual editing must never happen**: it too easily introduces inconsistencies or breaks the rules, and it defeats the tracking system (decision histories, implementation logs, Current State). If a manual edit happens anyway, run `/SDLC-validate`: it helps by detecting many structural inconsistencies and suggesting where corrections belong, but it cannot catch every possible kind of damage — review the edit's effects yourself.
+
+---
+
 ## Phase-Specific Instructions
 
 Each phase directory contains a `CLAUDE.<phase>.md` file. When working in a phase:

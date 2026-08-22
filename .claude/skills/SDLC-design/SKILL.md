@@ -13,7 +13,7 @@ Before doing anything else, read the `**Phase**:` field of the `### Current Stat
 
 1. **`Not initialized`** — **Stop**, recommend `/SDLC-init`, and do not proceed.
 
-2. **`Specification`** — design work would cross the Spec → Design phase gate. Evaluate all three Spec → Design preconditions from the Phase Gates table in `CLAUDE.md` (using its "How to verify" column), then respond based on the results:
+2. **`Specification`** — design work would cross the Spec → Design phase gate. Recommend running `/SDLC-validate` first: gate evaluation trusts the assessment lines in Current State, and validation verifies their freshness against the actual git history. Then evaluate all three Spec → Design preconditions from the Phase Gates table in `CLAUDE.md` (using its "How to verify" column), and respond based on the results:
 
    - **If any artifact precondition is not met** (stakeholders defined, at least one requirement Approved) — elicitation is incomplete. **Stop**, list what is missing, recommend `/SDLC-elicit`, and do not proceed.
    - **If the artifact preconditions are met but the gap-analysis precondition is not** (no gap analysis, stale, or open Critical issues) — **strongly recommend** running a gap analysis via `/SDLC-elicit` before design. Proceed only if the user explicitly accepts the gaps.

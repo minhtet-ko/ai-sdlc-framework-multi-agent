@@ -15,7 +15,7 @@ Before doing anything else, read the `**Phase**:` field of the `### Current Stat
 
 2. **`Specification`** — **Stop**, recommend `/SDLC-elicit` to continue refining specification or `/SDLC-design` to start the design phase, and do not proceed.
 
-3. **`Design`** — decomposition would cross the Design → Code phase gate. Evaluate the Design → Code preconditions from the Phase Gates table in `CLAUDE.md` (using its "How to verify" column), except "Components identified" — that precondition is what this skill establishes. Then respond based on the results:
+3. **`Design`** — decomposition would cross the Design → Code phase gate. Recommend running `/SDLC-validate` first: gate evaluation trusts the assessment lines in Current State, and validation verifies their freshness against the actual git history. Then evaluate the Design → Code preconditions from the Phase Gates table in `CLAUDE.md` (using its "How to verify" column), except "Components identified" — that precondition is what this skill establishes — and respond based on the results:
 
    - **If the design documents are not all drafted or `N/A`** — design is incomplete. **Stop**, list which documents are missing or incomplete, recommend `/SDLC-design` to continue drafting, and do not proceed.
    - **If the documents are drafted but the completeness-assessment precondition is not met** (no assessment, stale, or open Critical findings) — **strongly recommend** running a Completeness Assessment via `/SDLC-design` before decomposition. Proceed only if the user explicitly accepts the gaps.
