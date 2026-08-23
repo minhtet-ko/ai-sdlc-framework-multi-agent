@@ -1,10 +1,10 @@
-# AI SDLC Scaffold
+# AI SDLC Framework
 
-A repository template for **AI-first software development** with [Claude Code](https://claude.ai/code) that organizes the entire software development lifecycle (SDLC) into four phases — Specification, Design, Code, Deploy — each with folder structure, artifacts, and agent instructions that encode what to check, when to check it, and what to do, so that all project knowledge lives inside the repository and the user — a human or a supervising AI agent — can supervise at a high level.
+A process framework for **AI-first software development** with [Claude Code](https://claude.ai/code) that organizes the entire software development lifecycle (SDLC) into four phases — Specification, Design, Code, Deploy — each with folder structure, artifacts, and agent instructions that encode what to check, when to check it, and what to do, so that all project knowledge lives inside the repository and the user — a human or a supervising AI agent — can supervise at a high level.
 
-It is not a tool, a library, or an application. It is a **starting scaffold** — you clone or copy it, then fill it in as your real project takes shape.
+It is not a tool, a library, or an application — there is nothing to install or import. It is a **process framework you adopt by copying it into your repository**: from then on its instructions, templates, and skills govern how the project is developed, and you fill in the structure as your real project takes shape.
 
-The scaffold is built on four core principles:
+The framework is built on four core principles:
 
 1. **AI-first development model** — designed for AI agents doing the work while a user (human or supervising AI agent) supervises, defines specification, and steers direction.
 2. **Everything-in-repo** — specification, requirements, architecture, decisions, and task tracking all live alongside the source code, versioned and always accessible to agents without external tools.
@@ -18,29 +18,29 @@ The scaffold is built on four core principles:
 ### Option A — Use `degit` (recommended)
 
 ```bash
-SCAFFOLD_COMMIT=$(git ls-remote https://github.com/pangon/ai-sdlc-scaffold HEAD | cut -f1)
-npx degit pangon/ai-sdlc-scaffold my-project
+FRAMEWORK_COMMIT=$(git ls-remote https://github.com/pangon/ai-sdlc-framework HEAD | cut -f1)
+npx degit pangon/ai-sdlc-framework my-project
 cd my-project
 rm -f CONTRIBUTING.md CONTRIBUTORS.md LICENSE NOTICE RATIONALE.md README.md
-git init && git add -A && git commit -m "Initial scaffold (pangon/ai-sdlc-scaffold@${SCAFFOLD_COMMIT})"
+git init && git add -A && git commit -m "Adopt AI SDLC Framework (pangon/ai-sdlc-framework@${FRAMEWORK_COMMIT})"
 ```
 
-[`degit`](https://github.com/Rich-Harris/degit) copies the repository contents without carrying over git history, giving you a clean starting point. It requires Node.js but does not install any dependency in your project. The `rm` step removes repo-specific files that are not part of the scaffold — removing `LICENSE` and `NOTICE` from your copy is explicitly permitted: the scaffold is a template, and projects generated from it may adopt any license.
+[`degit`](https://github.com/Rich-Harris/degit) copies the repository contents without carrying over git history, giving you a clean starting point. It requires Node.js but does not install any dependency in your project. The `rm` step removes repo-specific files that are not part of the framework — removing `LICENSE` and `NOTICE` from your copy is explicitly permitted: the framework is adopted by copying, and projects generated from it may adopt any license.
 
-**Recording the scaffold commit in the initial commit message is required, not cosmetic**: the scaffold has no release versioning yet, so the source commit is the only identifier of the scaffold version your project was instantiated from — and the instantiation is the only moment the information is reliably available (the copy carries no git history). `/SDLC-init` later transfers it from the initial commit message into `CLAUDE.md` (the `**Scaffold**:` line in Current State), and it lets you diff your copy against upstream improvements.
+**Recording the framework commit in the initial commit message is required, not cosmetic**: the framework has no release versioning yet, so the source commit is the only identifier of the framework version your project was instantiated from — and the instantiation is the only moment the information is reliably available (the copy carries no git history). `/SDLC-init` later transfers it from the initial commit message into `CLAUDE.md` (the `**Framework**:` line in Current State), and it lets you diff your copy against upstream improvements.
 
 ### Option B — Manual copy
 
 1. Download or clone this repository.
-2. Note the scaffold commit you are copying from: `git rev-parse HEAD` in the clone (for a downloaded archive, the commit shown on the download page).
+2. Note the framework commit you are copying from: `git rev-parse HEAD` in the clone (for a downloaded archive, the commit shown on the download page).
 3. Copy all files and directories (including hidden ones like `.claude/`) into your new project folder.
 4. Remove the `.git/` directory to start with a fresh history.
 5. Remove repo-specific files: `rm -f CONTRIBUTING.md CONTRIBUTORS.md LICENSE NOTICE RATIONALE.md README.md`.
-6. Initialize a new repository: `git init && git add -A && git commit -m "Initial scaffold (pangon/ai-sdlc-scaffold@<commit>)"` — recording the scaffold commit here is required (see the note under Option A).
+6. Initialize a new repository: `git init && git add -A && git commit -m "Adopt AI SDLC Framework (pangon/ai-sdlc-framework@<commit>)"` — recording the framework commit here is required (see the note under Option A).
 
 ### Then
 
-1. **Run `/SDLC-init`** in Claude Code: the initialization skill sets up the project description in `CLAUDE.md` so agents have the right context from the start, and records the scaffold origin (source repository and commit) in the Current State section.
+1. **Run `/SDLC-init`** in Claude Code: the initialization skill sets up the project description in `CLAUDE.md` so agents have the right context from the start, and records the framework origin (source repository and commit) in the Current State section.
 2. **Work through the phases** (Specification → Design → Code → Deploy) using the built-in [skills](#skills) — type `/` followed by a skill name to automate each step, from requirements gathering to deployment. Alternatively, you can use custom prompts: the `CLAUDE.<phase>.md` hierarchy provides all the context the agent needs to operate correctly in each phase.
 
 > **Manual edits must never be made.** All changes to artifacts and code go through an AI agent whose behavior is governed by the instruction files, existing artifacts, and ideally a skill. This ensures that procedures are followed, decisions are recorded, and the system stays consistent. See the Working Agreement in [`CLAUDE.md`](CLAUDE.md) for the full rules, including the risks of free-prompting and of AI tools that do not follow these instructions.
@@ -100,11 +100,11 @@ git init && git add -A && git commit -m "Initial scaffold (pangon/ai-sdlc-scaffo
 - **Two-file decisions**: active record (`DEC-kebab-name.md`) for enforcement, history file (`DEC-kebab-name.history.md`) for audit trail. Indexed per phase with trigger conditions.
 - **Context-window efficiency**: hierarchical instructions, phase-level indexes, and the active/history split minimize how many tokens an agent needs to load.
 
-## How the Scaffold Gets Populated
+## How the Framework Gets Populated
 
-The scaffold starts empty. Project-specific artifacts are created progressively as you work through each phase — not all at once.
+The framework structure starts empty. Project-specific artifacts are created progressively as you work through each phase — not all at once.
 
-- **At project start** (`/SDLC-init`): set the project description in `CLAUDE.md` so agents have the right context from the start, and record the scaffold origin (source repository and commit).
+- **At project start** (`/SDLC-init`): set the project description in `CLAUDE.md` so agents have the right context from the start, and record the framework origin (source repository and commit).
 - **During the Specification phase** (`/SDLC-elicit`): define stakeholders, goals, constraints, assumptions, user stories, and requirements.
 - **During the Design phase** (`/SDLC-design`): select the project's design-document set (the architecture plus the documents the project's nature calls for — data model, API design, CLI design, UX design, …), then draft them. Decisions are recorded as they emerge during design work.
 - **At the start of the Code phase** (`/SDLC-decompose`, `/SDLC-implementation-plan`): identify components (creating per-component directories under `3-code/`), then generate the task backlog.
@@ -116,7 +116,7 @@ Claude skills automate each phase of the lifecycle. Type `/skill-name` in Claude
 
 | Skill | Purpose |
 |-------|---------|
-| `/SDLC-init` | Guided project initialization — sets the project description in `CLAUDE.md` so agents have the right context from the start, and records the scaffold origin (source repository and commit). |
+| `/SDLC-init` | Guided project initialization — sets the project description in `CLAUDE.md` so agents have the right context from the start, and records the framework origin (source repository and commit). |
 
 ### Specification Phase
 

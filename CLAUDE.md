@@ -18,7 +18,7 @@ This repository uses a structured, AI-first development lifecycle. All project k
 
 **Phase**: Not initialized
 
-**Summary**: Base scaffold, not yet initialized. The repository contains the AI SDLC framework (phase directories, templates, automation skills), ready to be populated starting from the Specification phase after initialization (`/SDLC-init`).
+**Summary**: Pristine framework, not yet initialized. The repository contains the AI SDLC Framework (phase directories, templates, automation skills), ready to be populated starting from the Specification phase after initialization (`/SDLC-init`).
 
 ---
 
@@ -32,7 +32,7 @@ The `### Current State` subsection above is the machine-readable project status 
 
 | Line | Format | Primary maintainer |
 |------|--------|--------------------|
-| `**Scaffold**:` | `<owner>/<repo>@<commit>` or `unknown (<reason>)` | SDLC-init |
+| `**Framework**:` | `<owner>/<repo>@<commit>` or `unknown (<reason>)` | SDLC-init |
 | `**Spec artifacts**:` | artifact types worked on so far | SDLC-elicit |
 | `**Gap analysis**:` | active or passed form — see Assessment lines below | SDLC-elicit |
 | `**Design documents**:` | drafting status per document | SDLC-design |
@@ -137,7 +137,7 @@ Every `CLAUDE.<phase>.md` file contains index tables listing the artifacts in th
 
 ## Graduated Safeguards
 
-AI agents operate autonomously within development tasks. For project-level decisions, the scaffold defines three tiers:
+AI agents operate autonomously within development tasks. For project-level decisions, the framework defines three tiers:
 
 | Tier | When | Agent behavior |
 |------|------|----------------|
