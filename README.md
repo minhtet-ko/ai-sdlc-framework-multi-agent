@@ -18,25 +18,29 @@ The scaffold is built on four core principles:
 ### Option A — Use `degit` (recommended)
 
 ```bash
+SCAFFOLD_COMMIT=$(git ls-remote https://github.com/pangon/ai-sdlc-scaffold HEAD | cut -f1)
 npx degit pangon/ai-sdlc-scaffold my-project
 cd my-project
 rm -f CONTRIBUTING.md CONTRIBUTORS.md LICENSE NOTICE RATIONALE.md README.md
-git init && git add -A && git commit -m "Initial scaffold"
+git init && git add -A && git commit -m "Initial scaffold (pangon/ai-sdlc-scaffold@${SCAFFOLD_COMMIT})"
 ```
 
-[`degit`](https://github.com/Rich-Harris/degit) copies the repository contents without carrying over git history, giving you a clean starting point. It requires Node.js but does not install any dependency in your project. The `rm` step removes repo-specific files that are not part of the scaffold — removing `LICENSE` and `NOTICE` from your copy is explicitly permitted: the scaffold is a template, and projects generated from it may adopt any license. Optionally, record the scaffold commit you copied from in the initial commit message (e.g., `Initial scaffold (pangon/ai-sdlc-scaffold@<commit>)`) so you can later diff your copy against upstream improvements.
+[`degit`](https://github.com/Rich-Harris/degit) copies the repository contents without carrying over git history, giving you a clean starting point. It requires Node.js but does not install any dependency in your project. The `rm` step removes repo-specific files that are not part of the scaffold — removing `LICENSE` and `NOTICE` from your copy is explicitly permitted: the scaffold is a template, and projects generated from it may adopt any license.
+
+**Recording the scaffold commit in the initial commit message is required, not cosmetic**: the scaffold has no release versioning yet, so the source commit is the only identifier of the scaffold version your project was instantiated from — and the instantiation is the only moment the information is reliably available (the copy carries no git history). `/SDLC-init` later transfers it from the initial commit message into `CLAUDE.md` (the `**Scaffold**:` line in Current State), and it lets you diff your copy against upstream improvements.
 
 ### Option B — Manual copy
 
 1. Download or clone this repository.
-2. Copy all files and directories (including hidden ones like `.claude/`) into your new project folder.
-3. Remove the `.git/` directory to start with a fresh history.
-4. Remove repo-specific files: `rm -f CONTRIBUTING.md CONTRIBUTORS.md LICENSE NOTICE RATIONALE.md README.md`.
-5. Initialize a new repository: `git init && git add -A && git commit -m "Initial scaffold"`.
+2. Note the scaffold commit you are copying from: `git rev-parse HEAD` in the clone (for a downloaded archive, the commit shown on the download page).
+3. Copy all files and directories (including hidden ones like `.claude/`) into your new project folder.
+4. Remove the `.git/` directory to start with a fresh history.
+5. Remove repo-specific files: `rm -f CONTRIBUTING.md CONTRIBUTORS.md LICENSE NOTICE RATIONALE.md README.md`.
+6. Initialize a new repository: `git init && git add -A && git commit -m "Initial scaffold (pangon/ai-sdlc-scaffold@<commit>)"` — recording the scaffold commit here is required (see the note under Option A).
 
 ### Then
 
-1. **Run `/SDLC-init`** in Claude Code: the initialization skill sets up the project description in `CLAUDE.md` so agents have the right context from the start.
+1. **Run `/SDLC-init`** in Claude Code: the initialization skill sets up the project description in `CLAUDE.md` so agents have the right context from the start, and records the scaffold origin (source repository and commit) in the Current State section.
 2. **Work through the phases** (Specification → Design → Code → Deploy) using the built-in [skills](#skills) — type `/` followed by a skill name to automate each step, from requirements gathering to deployment. Alternatively, you can use custom prompts: the `CLAUDE.<phase>.md` hierarchy provides all the context the agent needs to operate correctly in each phase.
 
 > **Manual edits must never be made.** All changes to artifacts and code go through an AI agent whose behavior is governed by the instruction files, existing artifacts, and ideally a skill. This ensures that procedures are followed, decisions are recorded, and the system stays consistent. See the Working Agreement in [`CLAUDE.md`](CLAUDE.md) for the full rules, including the risks of free-prompting and of AI tools that do not follow these instructions.
@@ -100,7 +104,7 @@ git init && git add -A && git commit -m "Initial scaffold"
 
 The scaffold starts empty. Project-specific artifacts are created progressively as you work through each phase — not all at once.
 
-- **At project start** (`/SDLC-init`): set the project description in `CLAUDE.md` so agents have the right context from the start.
+- **At project start** (`/SDLC-init`): set the project description in `CLAUDE.md` so agents have the right context from the start, and record the scaffold origin (source repository and commit).
 - **During the Specification phase** (`/SDLC-elicit`): define stakeholders, goals, constraints, assumptions, user stories, and requirements.
 - **During the Design phase** (`/SDLC-design`): select the project's design-document set (the architecture plus the documents the project's nature calls for — data model, API design, CLI design, UX design, …), then draft them. Decisions are recorded as they emerge during design work.
 - **At the start of the Code phase** (`/SDLC-decompose`, `/SDLC-implementation-plan`): identify components (creating per-component directories under `3-code/`), then generate the task backlog.
@@ -112,7 +116,7 @@ Claude skills automate each phase of the lifecycle. Type `/skill-name` in Claude
 
 | Skill | Purpose |
 |-------|---------|
-| `/SDLC-init` | Guided project initialization — sets the project description in `CLAUDE.md` so agents have the right context from the start. |
+| `/SDLC-init` | Guided project initialization — sets the project description in `CLAUDE.md` so agents have the right context from the start, and records the scaffold origin (source repository and commit). |
 
 ### Specification Phase
 

@@ -32,6 +32,7 @@ The `### Current State` subsection above is the machine-readable project status 
 
 | Line | Format | Primary maintainer |
 |------|--------|--------------------|
+| `**Scaffold**:` | `<owner>/<repo>@<commit>` or `unknown (<reason>)` | SDLC-init |
 | `**Spec artifacts**:` | artifact types worked on so far | SDLC-elicit |
 | `**Gap analysis**:` | active or passed form — see Assessment lines below | SDLC-elicit |
 | `**Design documents**:` | drafting status per document | SDLC-design |

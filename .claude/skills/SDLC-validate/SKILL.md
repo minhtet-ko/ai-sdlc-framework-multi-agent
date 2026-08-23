@@ -55,6 +55,7 @@ Run every check whose subject exists; skip checks whose subject does not exist y
 #### 6. Current State accuracy
 
 - `**Phase**:` holds a legal value; the mandatory lines exist; status lines follow the protocol formats.
+- `**Scaffold**:` is present when `**Phase**:` is past `Not initialized` (a missing line is recoverable via `/SDLC-init`).
 - `**Components**:` matches the directories in `3-code/` that contain a `CLAUDE.md`.
 - `**Implementation plan**:` and `**Task progress**:` counts match `tasks.md` (totals, Done count, current phase).
 - **Assessment freshness (git-verified)** — for each assessment line in active form claiming `fresh`, compare its date against the last actual change:
