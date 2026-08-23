@@ -9,7 +9,7 @@ You are running a read-only consistency validation over the repository's SDLC ar
 
 ### Setup
 
-1. Read `CLAUDE.md` — the Current State Protocol, the `### Current State` content, the Phase Gates table, and the artifact naming rules. These are the authorities the checks verify against; do not invent stricter rules than documented.
+1. Read `CLAUDE.md` — the Current State Protocol, the `### Current State` content, the Phase Gates table, and the artifact naming rules — and `FRAMEWORK.md` (the framework/project boundary manifest). These are the authorities the checks verify against; do not invent stricter rules than documented.
 2. Read `1-spec/CLAUDE.spec.md` (index tables, status lifecycles), `2-design/CLAUDE.design.md`, `3-code/CLAUDE.code.md`, and `4-deploy/CLAUDE.deploy.md`.
 3. Read `1-spec/stakeholders.md`.
 4. List artifact files, excluding `_template*.md` files: `1-spec/goals/`, `1-spec/user-stories/`, `1-spec/requirements/`, `1-spec/assumptions/`, `1-spec/constraints/`, `2-design/*.md` (excluding `CLAUDE.design.md`), `decisions/` (also excluding `PROCEDURES.md`), `3-code/*/CLAUDE.md` (component directories), `3-code/tasks.md`, `3-code/implementation-log/`, `4-deploy/runbooks/`.
@@ -66,6 +66,11 @@ Run every check whose subject exists; skip checks whose subject does not exist y
 #### 7. Implementation log presence
 
 - Every task with status `Done` or `In Progress` has a log at `3-code/implementation-log/<TASK-ID>.md`.
+
+#### 8. Framework boundary
+
+- Every Framework and Mixed path listed in the `FRAMEWORK.md` manifest exists. A missing framework file breaks procedures for future agents (Critical).
+- Upstream-only files present in an instantiated project (`**Phase**:` past `Not initialized`) are reported as a note — they may be leftovers of a skipped `rm` step or legitimate project files reusing the name; content drift of framework files against upstream is not checkable until framework versioning exists.
 
 ### Severity Classification
 

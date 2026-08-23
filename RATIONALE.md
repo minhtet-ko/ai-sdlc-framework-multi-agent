@@ -101,6 +101,10 @@ Stakeholders → Goals → User Stories → Requirements → Design → Tasks �
 
 Artifacts carry `Source` and/or `Source stakeholder` fields where applicable, linking each item back to its origin in the chain. Indexes in the phase instruction files provide navigable summaries.
 
+### Framework/Project Boundary
+
+[`FRAMEWORK.md`](FRAMEWORK.md) declares which files belong to the framework (skills, templates, procedures, the instructional parts of the `CLAUDE.*` files) and which are project content, with modification and upgrade semantics per category. This makes explicit what distinguishes the framework from a one-shot template: its rules and automation remain present — and upgradable from upstream — for the project's whole life, instead of dissolving into the project at instantiation. The manifest is the foundation for framework versioning and a future upgrade procedure.
+
 ### Graduated Safeguards
 
 The framework defines three tiers of agent autonomy:
@@ -125,6 +129,7 @@ All artifacts with a Status field follow a defined lifecycle with explicit trans
 ## What the Framework Provides Out of the Box
 
 - A layered AI instruction system (`CLAUDE.md` → `CLAUDE.<phase>.md`) with phase-level indexes and cross-skill artifact procedures
+- A declared framework/project boundary (`FRAMEWORK.md`) with per-category ownership and upgrade semantics
 - Automation skills across the lifecycle: project initialization, requirements elicitation, design drafting, component decomposition, implementation planning, task execution, bug fixing and ad-hoc changes, status reporting, and artifact consistency validation (deploy work has no dedicated skill — it flows through task execution and fixes, governed by the deploy phase instructions)
 - Decision management procedures (creation, deprecation, supersession)
 - Complete folder structure for all four phases

@@ -49,6 +49,7 @@ git init && git add -A && git commit -m "Adopt AI SDLC Framework (pangon/ai-sdlc
 
 ```
 ├── CLAUDE.md                         # Root AI instructions (start here)
+├── FRAMEWORK.md                      # Framework/project boundary manifest
 ├── RATIONALE.md                      # Core principles and design rationale
 │
 ├── 1-spec/                           # WHAT and WHY
@@ -99,6 +100,7 @@ git init && git add -A && git commit -m "Adopt AI SDLC Framework (pangon/ai-sdlc
 - **Traceability**: every artifact references others by descriptive ID (`GOAL-reduce-latency`, `REQ-F-search-by-name`, `DEC-use-postgres`), creating a chain from business need to running code. Index tables link directly to artifact files for easy navigation.
 - **Two-file decisions**: active record (`DEC-kebab-name.md`) for enforcement, history file (`DEC-kebab-name.history.md`) for audit trail. Indexed per phase with trigger conditions.
 - **Context-window efficiency**: hierarchical instructions, phase-level indexes, and the active/history split minimize how many tokens an agent needs to load.
+- **Framework/project boundary**: [`FRAMEWORK.md`](FRAMEWORK.md) declares which files the framework owns, which are project content, and what a future upgrade may replace, must merge, or must never touch.
 
 ## How the Framework Gets Populated
 
