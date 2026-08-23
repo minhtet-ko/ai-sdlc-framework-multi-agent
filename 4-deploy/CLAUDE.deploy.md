@@ -49,6 +49,7 @@ There is no dedicated deploy skill: planned deploy work (IaC tasks, runbook task
 4. Cross-check procedures against actual scripts and infrastructure.
 5. Keep procedures short — move detailed background into a separate document if needed.
 6. Whenever a runbook is created, renamed, or changes purpose, update the Runbooks Index below in the same operation.
+7. Manual-test scenarios may be referenced by rows of the global verification index (`3-code/verification.md`) — when renaming, removing, or repurposing a scenario, update the referencing rows in the same operation.
 
 ### Common Decision Triggers
 When a significant decision emerges, follow [CLAUDE.md — Decisions](../CLAUDE.md#recording-deprecating-or-superseding-decisions). Common triggers: secret management, environment promotion rules, rollback procedures, IaC tooling, CI/CD conventions.

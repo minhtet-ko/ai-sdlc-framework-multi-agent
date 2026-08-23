@@ -122,6 +122,7 @@ Every phase must end with a **manual testing readiness task** (`TASK-phase-N-man
 
 1. **Create or update a deploy runbook** in `4-deploy/runbooks/` with startup instructions and step-by-step manual test scenarios for the phase's new capabilities. Update existing runbooks rather than creating duplicates, and keep the Runbooks Index in `4-deploy/CLAUDE.deploy.md` in sync.
 2. **Document build/run/test commands** in the README (or equivalent existing doc) of every component modified in this phase or previous phases (e.g., `3-code/<component>/README.md`). Create or update convenience scripts where useful; for single-command operations, documenting the command is sufficient.
+3. **Record manual verification**: when a runbook scenario verifies a requirement or acceptance criterion — in particular criteria that earlier tasks in the phase deferred to manual verification (check those tasks' implementation logs for deferral notes) — add the corresponding `manual` rows to the global verification index (`3-code/verification.md`), following the Testing Conventions in `3-code/CLAUDE.code.md`.
 
 The Component column must list all components involved in the current phase and previous phases. Place these tasks in the `### Deploy & Operations` task table section, dependent on the phase's last functional task, with `-` in the Req column. List them last in the Execution Plan for their phase.
 

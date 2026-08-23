@@ -1,6 +1,6 @@
 ---
 name: SDLC-validate
-description: Read-only consistency validation across all SDLC artifacts. Verifies the structural invariants the skills maintain — index/file synchronization, link resolution, status legality and coherence, ID uniqueness, traceability orphans, and Current State accuracy including git-verified assessment freshness. Reports findings with suggested corrections; changes nothing. Use before phase gates, after manual edits, or periodically.
+description: Read-only consistency validation across all SDLC artifacts. Verifies the structural invariants the skills maintain — index/file synchronization, link resolution, status legality and coherence, ID uniqueness, traceability orphans, requirement↔test verification, and Current State accuracy including git-verified assessment freshness. Reports findings with suggested corrections; changes nothing. Use before phase gates, after manual edits, or periodically.
 ---
 
 ## Instructions
@@ -12,7 +12,7 @@ You are running a read-only consistency validation over the repository's SDLC ar
 1. Read `CLAUDE.md` — the Current State Protocol, the `### Current State` content, the Phase Gates table, and the artifact naming rules — and `FRAMEWORK.md` (the framework/project boundary manifest). These are the authorities the checks verify against; do not invent stricter rules than documented.
 2. Read `1-spec/CLAUDE.spec.md` (index tables, status lifecycles), `2-design/CLAUDE.design.md`, `3-code/CLAUDE.code.md`, and `4-deploy/CLAUDE.deploy.md`.
 3. Read `1-spec/stakeholders.md`.
-4. List artifact files, excluding `_template*.md` files: `1-spec/goals/`, `1-spec/user-stories/`, `1-spec/requirements/`, `1-spec/assumptions/`, `1-spec/constraints/`, `2-design/*.md` (excluding `CLAUDE.design.md`), `decisions/` (also excluding `PROCEDURES.md`), `3-code/*/CLAUDE.md` (component directories), `3-code/tasks.md`, `3-code/implementation-log/`, `4-deploy/runbooks/`.
+4. List artifact files, excluding `_template*.md` files: `1-spec/goals/`, `1-spec/user-stories/`, `1-spec/requirements/`, `1-spec/assumptions/`, `1-spec/constraints/`, `2-design/*.md` (excluding `CLAUDE.design.md`), `decisions/` (also excluding `PROCEDURES.md`), `3-code/*/CLAUDE.md` (component directories), `3-code/tasks.md`, `3-code/verification.md` and `3-code/*/verification.md` (verification indexes), `3-code/implementation-log/`, `4-deploy/runbooks/`.
 5. Open artifact files as required by the checks below.
 
 ### Checks
@@ -36,6 +36,7 @@ Run every check whose subject exists; skip checks whose subject does not exist y
 
 - Every ID follows `PREFIX-kebab-name` with the correct prefix for its location, and the file name matches the ID in the title.
 - No duplicate artifact IDs across files; no duplicate task IDs in `tasks.md`.
+- Acceptance criteria in requirement files follow the `**AC-kebab-name**:` form, with IDs unique within their requirement.
 
 #### 4. Status legality and coherence
 
@@ -72,13 +73,23 @@ Run every check whose subject exists; skip checks whose subject does not exist y
 - Every Framework and Mixed path listed in the `FRAMEWORK.md` manifest exists. A missing framework file breaks procedures for future agents (Critical).
 - Upstream-only files present in an instantiated project (`**Phase**:` past `Not initialized`) are reported as a note — they may be leftovers of a skipped `rm` step or legitimate project files reusing the name; content drift of framework files against upstream is not checkable until framework versioning exists.
 
+#### 9. Requirement ↔ test verification
+
+Subjects: the verification indexes (`3-code/verification.md`, `3-code/<component>/verification.md`) and the `Verifies:` markers in component sources — locate the markers with `git grep -n "Verifies:" -- 3-code/`, complemented by a plain grep over untracked files reported by `git status` under `3-code/`. Ignore matches outside component directories' source trees: the phase file (`CLAUDE.code.md`), the verification indexes themselves, and the implementation logs quote the marker syntax without being markers. The conventions being verified are defined in the Testing Conventions section of `3-code/CLAUDE.code.md`.
+
+- **Marker resolution**: every reference after a `Verifies:` keyword resolves — the requirement ID to an existing file in `1-spec/requirements/`, the optional `/AC-kebab-name` suffix to an acceptance criterion declared in that file. A `Verifies:` line containing no parseable `REQ-` reference is a malformed marker.
+- **Marker ↔ index synchronization**: every marker reference has a matching row (same requirement, AC, test) in the owning component's verification index, and every automated row (`unit`/`integration`/`e2e`) points to an existing test file containing the corresponding marker. Manual rows: the runbook link resolves and the named scenario exists in the runbook.
+- **Placement**: automated tests are indexed in the component that contains them; the global index holds only manual and cross-component rows.
+- **Coverage health** — reported, never a gate (`Implemented` is driven by task completion, per `/SDLC-execute-task`): `Implemented` requirements with no verification row in any index; acceptance criteria of `Implemented` requirements with no AC-level row (report these separately — a requirement-level row satisfies the first check but not the second).
+- **Stale references**: markers or index rows referencing a `Deprecated` requirement; duplicate identical rows.
+
 ### Severity Classification
 
 | Severity | Criteria | Examples |
 |----------|----------|----------|
-| **Critical** | An invariant is broken in a way that misleads phase gates or future agents | Assessment line claims `fresh` but artifacts changed later; index row pointing to a missing file; illegal status value; missed or wrong status propagation; duplicate IDs |
-| **Important** | Weakens traceability or auditability without immediately misleading | Orphaned artifacts; index metadata not matching the file; missing implementation log for a `Done` or `In Progress` task; Blocked task without a noted reason; unresolvable Related Artifacts link |
-| **Minor** | Cosmetic or inconclusive | Status-line formatting deviations; same-date freshness that cannot be verified from git; naming-style drift |
+| **Critical** | An invariant is broken in a way that misleads phase gates or future agents | Assessment line claims `fresh` but artifacts changed later; index row pointing to a missing file (verification indexes included); illegal status value; missed or wrong status propagation; duplicate IDs |
+| **Important** | Weakens traceability or auditability without immediately misleading | Orphaned artifacts; index metadata not matching the file; missing implementation log for a `Done` or `In Progress` task; Blocked task without a noted reason; unresolvable Related Artifacts link; unresolvable `Verifies:` marker; verification index out of sync with markers; `Implemented` requirement with no verification row; marker or row referencing a `Deprecated` requirement |
+| **Minor** | Cosmetic or inconclusive | Status-line formatting deviations; same-date freshness that cannot be verified from git; naming-style drift; acceptance criterion of an `Implemented` requirement without AC-level coverage; malformed `Verifies:` line; duplicate verification rows |
 
 ### Report Structure
 

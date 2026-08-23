@@ -85,7 +85,7 @@ Any modification to phase artifacts — whether performed inside a skill, during
 - **Specification artifacts** (`1-spec/`): follow the procedures in [`.claude/skills/SDLC-elicit/SKILL.md`](.claude/skills/SDLC-elicit/SKILL.md) — including traceability rules, status downgrade on modification, index synchronization, bidirectional link maintenance, and Current State tracking.
 - **Design artifacts** (`2-design/`): follow the procedures in [`.claude/skills/SDLC-design/SKILL.md`](.claude/skills/SDLC-design/SKILL.md) — including downstream effect checks, decision recording triggers, requirement coverage verification, and Current State tracking.
 - **Code phase task artifacts** (`3-code/tasks.md`): for creating or re-planning tasks, follow the procedures in [`.claude/skills/SDLC-implementation-plan/SKILL.md`](.claude/skills/SDLC-implementation-plan/SKILL.md) — including phased task grouping, traceability links, and incremental deployability. For task status transitions, follow [`.claude/skills/SDLC-execute-task/SKILL.md`](.claude/skills/SDLC-execute-task/SKILL.md) — including task list integrity, status propagation to Specification artifacts, and Current State tracking.
-- **Component source code** (`3-code/<component-name>/`): follow the procedures in [`.claude/skills/SDLC-fix/SKILL.md`](.claude/skills/SDLC-fix/SKILL.md) — or [`.claude/skills/SDLC-execute-task/SKILL.md`](.claude/skills/SDLC-execute-task/SKILL.md) when the change executes a planned task — including decisions application, tests, design-gap handling, and implementation logging.
+- **Component source code** (`3-code/<component-name>/`): follow the procedures in [`.claude/skills/SDLC-fix/SKILL.md`](.claude/skills/SDLC-fix/SKILL.md) — or [`.claude/skills/SDLC-execute-task/SKILL.md`](.claude/skills/SDLC-execute-task/SKILL.md) when the change executes a planned task — including decisions application, tests and verification-index maintenance (the component's `verification.md` and the global `3-code/verification.md`, per the Testing Conventions in `3-code/CLAUDE.code.md`), design-gap handling, and implementation logging.
 - **Deploy artifacts** (`4-deploy/`): follow the AI Guidelines and index rules in [`4-deploy/CLAUDE.deploy.md`](4-deploy/CLAUDE.deploy.md), through the same skill procedures as component source code (`SDLC-execute-task` for planned tasks, `SDLC-fix` for ad-hoc changes).
 
 ### Phase Gates
@@ -123,12 +123,15 @@ All project knowledge is captured as structured markdown files alongside the sou
 | `ASM` | Assumptions | `1-spec/assumptions/` |
 | `CON` | Constraints | `1-spec/constraints/` |
 | `STK` | Stakeholders | `1-spec/stakeholders.md` (rows) |
+| `AC` | Acceptance Criteria | inside `REQ-*` files (bullets) |
 | `TASK` | Tasks | `3-code/tasks.md` (rows) |
 | `DEC` | Decisions | `decisions/` |
 
 ### Naming
 
 All artifact IDs use the pattern `PREFIX-kebab-name` — a type prefix followed by a descriptive kebab-case name. The descriptive name **is** the unique identifier (e.g., `DEC-use-postgres`, `REQ-F-search-by-name`). There are no numeric sequences, to avoid ID collisions when working on parallel branches.
+
+Acceptance criteria are sub-artifacts of requirements: each carries a stable `AC-kebab-name` ID unique within its requirement, and is addressed from outside as `REQ-CLASS-name/AC-name` (e.g., `REQ-F-search-by-name/AC-empty-query`) — this is how tests reference the criteria they verify (see Testing Conventions in `3-code/CLAUDE.code.md`).
 
 ### Phase indexes
 

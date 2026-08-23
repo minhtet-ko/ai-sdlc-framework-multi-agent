@@ -112,6 +112,19 @@ The component's `CLAUDE.md` file should contain:
 | [DEC-*](../../decisions/DEC-*.md) | ... | ... |
 ```
 
+Alongside `CLAUDE.md`, create the component's **verification index** at `3-code/<component-name>/verification.md`:
+
+```markdown
+# Verification Index — <Component Display Name>
+
+Maps requirements and acceptance criteria to the automated tests of this component that verify them. Structure and maintenance rules: see Testing Conventions in [`../CLAUDE.code.md`](../CLAUDE.code.md).
+
+| Requirement | AC | Test | Kind | Added |
+|-------------|----|------|------|-------|
+```
+
+The skeleton starts empty — rows are added during implementation (`/SDLC-execute-task`, `/SDLC-fix`) in the same operation as test changes.
+
 Do **not** move or restructure existing files in `2-design/`. The shared design documents remain in their phase directory. Component directories in `3-code/` supplement them with component-specific focus.
 
 #### 3. Update 3-code/CLAUDE.code.md
@@ -146,6 +159,6 @@ After creating the approved component directories, update the `### Current State
 
 - **Read-before-write**: always read existing files before proposing changes.
 - **Do not move existing files**: design documents remain at the `2-design/` top level.
-- **Only create skeleton directories**: the skill creates per-component directories, each with a `CLAUDE.md`, in `3-code/`. Actual source code, build configuration, and test scaffolding are added during implementation.
+- **Only create skeleton directories**: the skill creates per-component directories, each with a `CLAUDE.md` and an empty `verification.md`, in `3-code/`. Actual source code, build configuration, and test scaffolding are added during implementation.
 - **Preserve existing content**: when updating `CLAUDE.code.md`, do not remove or modify content outside the sections this skill manages.
 - **User approval required**: present identified components and wait for explicit approval before writing any files.

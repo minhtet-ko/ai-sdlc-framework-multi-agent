@@ -213,7 +213,8 @@ Follow one of two paths based on complexity assessment. Throughout both paths, m
    - Apply all relevant decisions identified in Task Preparation step 4.
 
 4. **Write tests**:
-   - **Acceptance criteria coverage**: for each requirement linked in the task's `Req` column, review its acceptance criteria. Write tests that verify every acceptance criterion that is enabled by this task's implementation.
+   - **Acceptance criteria coverage**: for each requirement linked in the task's `Req` column, review its acceptance criteria. Write tests that verify every acceptance criterion that is enabled by this task's implementation. Criteria that cannot be verified by an automated test (e.g., manual usability checks, real-world performance validation) are noted in the implementation log and deferred to the phase's manual-testing readiness task, which records them as `manual` rows in the global verification index.
+   - **Verification traceability**: mark each requirement-verifying test with a `Verifies:` marker (AC-level `REQ-…/AC-…` references preferred) and record the corresponding rows in the owning component's `verification.md` in the same operation — following the Testing Conventions in `3-code/CLAUDE.code.md`. If the component has no `verification.md` yet, create it with the documented structure. When existing tests are renamed, moved, or deleted, update their index rows in the same operation.
    - **Test organization**: follow the testing best practices and conventions of the project's tech stack (directory structure, naming, test runner configuration, fixtures, etc.).
    - **Unit tests**: write unit tests for new functionality — use descriptive test names that explain the scenario being tested.
    - **Integration tests**: if the task involves communication between different components, or between different modules within the same component, write integration tests in addition to unit tests.
@@ -242,6 +243,8 @@ Follow one of two paths based on complexity assessment. Throughout both paths, m
    3. **Goals** — for each goal all of whose linked requirements (directly or via its user stories) are now `Implemented`: review its Success Criteria and **propose** `Achieved` to the user, stating which criteria appear satisfied and which need real-world verification. Set `Achieved` (ticking the criteria checkboxes) only after the user confirms — an unconfirmed goal simply stays `Approved`.
 
    For every status change: append the transition date to the new status value (e.g., `Implemented (YYYY-MM-DD)` — see the status-dates convention in `1-spec/CLAUDE.spec.md`), update the artifact file and its index row in `1-spec/CLAUDE.spec.md` in the same operation, and record the propagation in the implementation log (`[WRITE]` entries). A lifecycle advancement is a status-only change: it does **not** trigger the status-downgrade rule and does not flip assessment staleness (Current State Protocol rule 2).
+
+   **Coverage is health, not a gate**: flipping a requirement to `Implemented` does not require verification coverage. However, when flipping one, read its rows in the verification indexes (the component ones and the global `3-code/verification.md`) — if the requirement, or any of its acceptance criteria, has no coverage recorded, report the gap in the output. Do not block the status change on it.
 
 10. **Do NOT commit automatically** — leave changes for user review.
 
@@ -301,7 +304,7 @@ At the end, report:
 - Which task was identified as next
 - Whether it was executed or decomposed
 - What was accomplished (describing actual scope delivered, which may differ from the task description)
-- Which requirements were satisfied and which acceptance criteria were covered
+- Which requirements were satisfied and which acceptance criteria were covered, including the verification-index rows added or updated, criteria deferred to manual verification, and any coverage gaps on requirements flipped to `Implemented`
 - Which upstream artifacts changed status by propagation (requirements/user stories marked `Implemented`, goals proposed as `Achieved`), if any
 - Which decisions were applied (if any)
 - Whether a constraint tension was found between authoritative sources and how it was resolved (if any)

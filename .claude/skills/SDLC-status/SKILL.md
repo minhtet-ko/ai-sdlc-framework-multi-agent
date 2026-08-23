@@ -16,7 +16,7 @@ You are generating a comprehensive status report for the entire SDLC project.
    - `3-code/CLAUDE.code.md`
    - `4-deploy/CLAUDE.deploy.md`
 3. Read `1-spec/stakeholders.md`.
-4. Read `3-code/tasks.md` (if it exists and has content).
+4. Read `3-code/tasks.md` (if it exists and has content), and the verification indexes that exist — `3-code/verification.md` and `3-code/<component>/verification.md`.
 5. Scan all artifact indexes in the phase files — follow File column links only when needed to resolve ambiguous statuses.
 6. List files in `decisions/` to count decisions (exclude `PROCEDURES.md`, templates, and `.history.md` files; read `.history.md` only when the corresponding active record shows Deprecated or Superseded status).
 7. List component directories in `3-code/` (directories containing a `CLAUDE.md` file).
@@ -126,14 +126,15 @@ Report each document's `**Status**:` field verbatim (including the approval date
 
 #### Traceability Health
 
-Perform a lightweight traceability scan using the index link columns in `1-spec/CLAUDE.spec.md` and the Req column in `tasks.md` (read index tables, not every file):
+Perform a lightweight traceability scan using the index link columns in `1-spec/CLAUDE.spec.md`, the Req column in `tasks.md`, and the verification indexes in `3-code/` (read index tables, not every file):
 
 - **Orphaned goals**: goals not referenced in any user story's Goal column
 - **Orphaned user stories**: user stories not referenced in any requirement's Source column
 - **Stakeholders without goals**: stakeholders not referenced in any goal's Stakeholder column
 - **Requirements without tasks**: approved requirements not referenced in any task's Req column
+- **Implemented requirements without tests**: `Implemented` requirements with no row in any verification index (AC-level completeness needs the requirement files — that is `/SDLC-validate`'s job, not this scan's)
 
-Report counts only. If all checks pass, state "No traceability issues detected". As an informational note (not an issue), list the requirement classes (of the 9 defined) with zero artifacts. For deep validation — link resolution, index↔file synchronization, status coherence, git-verified assessment freshness — recommend `/SDLC-validate`.
+Report counts only. If all checks pass, state "No traceability issues detected". As an informational note (not an issue), list the requirement classes (of the 9 defined) with zero artifacts. For deep validation — link resolution, index↔file synchronization, status coherence, marker↔index synchronization, git-verified assessment freshness — recommend `/SDLC-validate`.
 
 ---
 

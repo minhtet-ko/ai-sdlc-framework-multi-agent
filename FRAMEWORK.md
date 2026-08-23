@@ -35,6 +35,7 @@ The boundary governs **instantiated projects**. In the framework repository itse
 | `4-deploy/CLAUDE.deploy.md` | Mixed | Rows of the decisions index and of the Runbooks Index |
 | `1-spec/stakeholders.md` | Mixed | Stakeholder Table rows |
 | `3-code/tasks.md` | Mixed | Task rows, phase groupings, and the Execution Plan content |
+| `3-code/verification.md` | Mixed | Rows of the global verification index (per-component `verification.md` files are Project content) |
 | `2-design/architecture.md` | Seeded | Stub, drafted into the project's architecture |
 | `4-deploy/infrastructure/README.md` | Seeded | Accumulates the project's resource-dependency documentation |
 | `.gitignore` | Seeded | Technology-agnostic defaults, extended per project |

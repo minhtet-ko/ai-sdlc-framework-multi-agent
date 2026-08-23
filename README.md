@@ -69,9 +69,11 @@ git init && git add -A && git commit -m "Adopt AI SDLC Framework (pangon/ai-sdlc
 ├── 3-code/                           # BUILD
 │   ├── CLAUDE.code.md                # Phase instructions and component guidelines
 │   ├── tasks.md                      # Development task tracker
+│   ├── verification.md               # Global verification index (manual and cross-component requirement→test rows)
 │   ├── implementation-log/           # Per-task and per-fix logs (TASK-*.md, FIX-*.md) + templates
 │   └── <component>/                  # Per-component directories (created by /SDLC-decompose)
-│       └── CLAUDE.md                 # Component description, decisions index, addressed requirements (auto-loaded when working in the component)
+│       ├── CLAUDE.md                 # Component description, decisions index, addressed requirements (auto-loaded when working in the component)
+│       └── verification.md           # Component verification index (requirement→test rows)
 │
 ├── 4-deploy/                         # SHIP
 │   ├── CLAUDE.deploy.md              # Phase instructions, decisions index, runbooks index
@@ -97,7 +99,7 @@ git init && git add -A && git commit -m "Adopt AI SDLC Framework (pangon/ai-sdlc
 ## Key Concepts
 
 - **Phase-based development**: each phase has a directory and a `CLAUDE.<phase>.md` file that extends the root `CLAUDE.md`. Phase gates define minimum preconditions before advancing.
-- **Traceability**: every artifact references others by descriptive ID (`GOAL-reduce-latency`, `REQ-F-search-by-name`, `DEC-use-postgres`), creating a chain from business need to running code. Index tables link directly to artifact files for easy navigation.
+- **Traceability**: every artifact references others by descriptive ID (`GOAL-reduce-latency`, `REQ-F-search-by-name`, `DEC-use-postgres`), creating a chain from business need to running code — down to the tests: requirement-verifying tests carry greppable `Verifies:` markers (addressing individual acceptance criteria as `REQ-…/AC-…`), mirrored in verification indexes that map each requirement to its tests. Index tables link directly to artifact files for easy navigation.
 - **Two-file decisions**: active record (`DEC-kebab-name.md`) for enforcement, history file (`DEC-kebab-name.history.md`) for audit trail. Indexed per phase with trigger conditions.
 - **Context-window efficiency**: hierarchical instructions, phase-level indexes, and the active/history split minimize how many tokens an agent needs to load.
 - **Framework/project boundary**: [`FRAMEWORK.md`](FRAMEWORK.md) declares which files the framework owns, which are project content, and what a future upgrade may replace, must merge, or must never touch.
@@ -146,7 +148,7 @@ Claude skills automate each phase of the lifecycle. Type `/skill-name` in Claude
 | Skill | Purpose |
 |-------|---------|
 | `/SDLC-status` | Project-wide dashboard: artifact counts per phase, task progress, phase-gate readiness, traceability health, and assessment freshness. |
-| `/SDLC-validate` | Read-only consistency validation: index↔file synchronization, link resolution, status legality and coherence, ID uniqueness, traceability orphans, and Current State accuracy with git-verified assessment freshness. Reports findings with suggested corrections. |
+| `/SDLC-validate` | Read-only consistency validation: index↔file synchronization, link resolution, status legality and coherence, ID uniqueness, traceability orphans, requirement↔test verification, and Current State accuracy with git-verified assessment freshness. Reports findings with suggested corrections. |
 
 ### Typical Workflow
 

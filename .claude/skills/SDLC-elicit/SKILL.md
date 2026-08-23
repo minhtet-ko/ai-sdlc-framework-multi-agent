@@ -71,6 +71,7 @@ Present suggestions as options the user can accept, modify, or decline. Do not c
 When drafting a requirement to propose to the user, check it against these criteria before presenting it:
 
 - **Verifiable** — every acceptance criterion must be measurable or testable. Flag vague language (e.g., "fast", "user-friendly", "secure") and suggest a concrete threshold or test condition.
+- **Addressable** — every acceptance criterion carries its stable ID from the first draft (`**AC-kebab-name**:`, unique within the requirement, naming the scenario — naming rules in `CLAUDE.md`).
 - **Unambiguous** — there should be only one reasonable interpretation. Flag terms that different stakeholders could read differently (e.g., "large file", "real-time", "most users").
 - **Consistent** — the requirement must not conflict with any existing requirement or constraint. Check against the current artifact set and flag contradictions.
 - **Feasible** — if known constraints make the requirement unrealistic, flag the tension (e.g., a latency target that conflicts with a mandated third-party API).
@@ -95,9 +96,10 @@ This skill can be used to review and modify any artifact in `1-spec/`:
 - Wait for the user to confirm they want to proceed.
 - If the user confirms, apply the content changes **and** set `Status: Draft` in the same operation.
 - If the modification also affects downstream artifacts (e.g., a requirement change that impacts design or tasks), flag those dependencies to the user.
+- If the artifact is a requirement with verification links — rows referencing it in the verification indexes (`3-code/verification.md`, `3-code/<component>/verification.md`) or `Verifies:` markers in tests (greppable by the requirement ID) — list the affected tests in the warning. Pay particular attention to modified, removed, or renamed acceptance criteria: their `REQ-…/AC-…` references become stale. Test adaptation happens in the Code phase (`/SDLC-fix`, or re-execution of the relevant tasks); this skill only surfaces the impact.
 - If the artifact was `Implemented`, also revert to `Approved` any user story that was `Implemented` only by virtue of it, and flag any goal marked `Achieved` on its basis for re-evaluation (reverse of the status propagation in `/SDLC-execute-task`).
 
-**Exception**: changes that do not alter the artifact's substance (e.g., fixing a typo in a link, correcting formatting) do not trigger a status downgrade. When in doubt, ask the user.
+**Exception**: changes that do not alter the artifact's substance (e.g., fixing a typo in a link, correcting formatting) do not trigger a status downgrade. Renaming an acceptance criterion ID is **not** such a change — it breaks the `REQ-…/AC-…` references held by tests and verification indexes, so it counts as a substantive modification. When in doubt, ask the user.
 
 ### Gap Analysis
 

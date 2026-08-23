@@ -16,7 +16,7 @@
 
 ## Acceptance Criteria
 
-- Given [context], when [action], then [outcome]
+- **AC-kebab-name**: Given [context], when [action], then [outcome]
 
 <!-- Optional sections: include only when relevant, omit entirely when empty.
 

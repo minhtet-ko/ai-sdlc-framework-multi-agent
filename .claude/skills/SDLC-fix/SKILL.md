@@ -167,6 +167,7 @@ If the fix requires a significant divergence from the design documents, **stop a
 - **Bug fix tests**: when fixing a bug: (a) write a failing test that reproduces the bug before making any fix, (b) fix the bug and verify the test passes, (c) search the same component's codebase for the same bug pattern elsewhere — if found, **ask the user** whether to fix those occurrences too.
 - **Change/enhancement tests**: when applying a modification or enhancement, write tests that verify the new or changed behavior.
 - **Regression tests**: ensure existing tests still pass — the fix must not break other functionality.
+- **Verification traceability**: if the fix relates to requirements (Context Gathering step 5), mark each requirement-verifying test with a `Verifies:` marker (AC-level `REQ-…/AC-…` references preferred) and record the corresponding rows in the owning component's `verification.md` in the same operation — following the Testing Conventions in `3-code/CLAUDE.code.md` (create the index with the documented structure if missing). When the fix renames, moves, or deletes existing tests, update their index rows in the same operation.
 - **Test organization**: follow the testing best practices and conventions of the project's tech stack (directory structure, naming, test runner configuration, fixtures, etc.).
 
 #### 4. Run Tests and Verify
@@ -225,7 +226,7 @@ At the end, report:
 - **Issue summary** — brief restatement of the problem that was fixed
 - **What was done** — description of the changes made
 - **Files modified** — list of files that were created or modified
-- **Tests** — what tests were written or updated, and whether they pass
+- **Tests** — what tests were written or updated, and whether they pass, including any verification-index rows added or updated
 - **Decisions applied** — which decisions were followed during implementation (if any)
 - **Constraint tensions** — whether any tension was found between authoritative sources and how it was resolved (if any)
 - **Design gaps** — whether any design gap was found and how it was resolved (if any)
