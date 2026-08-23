@@ -56,7 +56,6 @@ Run every check whose subject exists; skip checks whose subject does not exist y
 #### 6. Current State accuracy
 
 - `**Phase**:` holds a legal value; the mandatory lines exist; status lines follow the protocol formats.
-- `**Framework**:` is present when `**Phase**:` is past `Not initialized` (a missing line is recoverable via `/SDLC-init`).
 - `**Components**:` matches the directories in `3-code/` that contain a `CLAUDE.md`.
 - `**Implementation plan**:` and `**Task progress**:` counts match `tasks.md` (totals, Done count, current phase).
 - **Assessment freshness (git-verified)** — for each assessment line in active form claiming `fresh`, compare its date against the last actual change:
@@ -71,7 +70,7 @@ Run every check whose subject exists; skip checks whose subject does not exist y
 #### 8. Framework boundary
 
 - Every Framework and Mixed path listed in the `FRAMEWORK.md` manifest exists. A missing framework file breaks procedures for future agents (Critical).
-- Upstream-only files present in an instantiated project (`**Phase**:` past `Not initialized`) are reported as a note — they may be leftovers of a skipped `rm` step or legitimate project files reusing the name; content drift of framework files against upstream is not checkable until framework versioning exists.
+- Upstream-only files present in an instantiated project (`**Phase**:` past `Not initialized`) are reported as a note — they may be leftovers of a skipped `rm` step or legitimate project files reusing the name. Content drift of framework files against the version recorded in the `FRAMEWORK.md` header is checkable in principle (the version pins the upstream tag) but requires upstream access; it is out of scope for this read-only local validation and belongs to the framework upgrade procedure.
 
 #### 9. Requirement ↔ test verification
 

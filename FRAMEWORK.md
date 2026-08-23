@@ -1,5 +1,7 @@
 # Framework Boundary
 
+**Version**: pangon/ai-sdlc-framework@1.0.0
+
 This file declares which files belong to the **AI SDLC Framework** and which are project content. It is the authority for deciding whether a file may be modified as part of project work, and the basis for the future framework-upgrade procedure — which files an upgrade may replace, must merge, or must never touch.
 
 The boundary governs **instantiated projects**. In the framework repository itself every file is under framework development, and this boundary imposes no constraint there.
@@ -19,7 +21,8 @@ The boundary governs **instantiated projects**. In the framework repository itse
 | Path | Category | Project content (for Mixed) / notes |
 |------|----------|-------------------------------------|
 | `FRAMEWORK.md` | Framework | This file |
-| `.claude/skills/SDLC-*/SKILL.md` | Framework | The automation skills. The `SDLC-` name prefix is reserved for framework skills; project-created skills (see the Working Agreement) use other names and are project content |
+| `.claude/skills/SDLC-*/SKILL.md` | Framework | The automation skills — except `SDLC-release`, which is Upstream-only (see its row). The `SDLC-` name prefix is reserved for framework skills; project-created skills (see the Working Agreement) use other names and are project content |
+| `.claude/skills/SDLC-release/SKILL.md` | Upstream-only | Framework release procedure (version bump, changelog, tagging) — operates only on the framework repository; removed at instantiation |
 | `.claude/skills/shared/*.md` | Framework | Procedures shared by multiple skills |
 | `1-spec/goals/_template.md`, `1-spec/user-stories/_template.md`, `1-spec/requirements/_template.md`, `1-spec/assumptions/_template.md`, `1-spec/constraints/_template.md` | Framework | Specification artifact templates |
 | `2-design/_template.md` | Framework | Design document template |
@@ -39,7 +42,7 @@ The boundary governs **instantiated projects**. In the framework repository itse
 | `2-design/architecture.md` | Seeded | Stub, drafted into the project's architecture |
 | `4-deploy/infrastructure/README.md` | Seeded | Accumulates the project's resource-dependency documentation |
 | `.gitignore` | Seeded | Technology-agnostic defaults, extended per project |
-| `README.md`, `RATIONALE.md`, `CONTRIBUTING.md`, `CONTRIBUTORS.md`, `LICENSE`, `NOTICE` | Upstream-only | Removed at instantiation |
+| `README.md`, `RATIONALE.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `CONTRIBUTORS.md`, `LICENSE`, `NOTICE` | Upstream-only | Removed at instantiation |
 
 Everything else — specification artifacts, design documents, decision records (`DEC-*`), component directories, implementation logs, runbooks, infrastructure and script files, and any file the project adds — is **Project** content.
 

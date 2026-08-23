@@ -105,7 +105,7 @@ The final link of the chain — requirements to tests — gets the same treatmen
 
 ### Framework/Project Boundary
 
-[`FRAMEWORK.md`](FRAMEWORK.md) declares which files belong to the framework (skills, templates, procedures, the instructional parts of the `CLAUDE.*` files) and which are project content, with modification and upgrade semantics per category. This makes explicit what distinguishes the framework from a one-shot template: its rules and automation remain present — and upgradable from upstream — for the project's whole life, instead of dissolving into the project at instantiation. The manifest is the foundation for framework versioning and a future upgrade procedure.
+[`FRAMEWORK.md`](FRAMEWORK.md) declares which files belong to the framework (skills, templates, procedures, the instructional parts of the `CLAUDE.*` files) and which are project content, with modification and upgrade semantics per category. This makes explicit what distinguishes the framework from a one-shot template: its rules and automation remain present — and upgradable from upstream — for the project's whole life, instead of dissolving into the project at instantiation. The manifest, together with the framework version stamped in the same file, is the foundation for a future upgrade procedure.
 
 ### Graduated Safeguards
 
