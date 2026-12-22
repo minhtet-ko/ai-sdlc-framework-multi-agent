@@ -1,4 +1,4 @@
-Phase-specific instructions for the **Specification** phase. Extends [../CLAUDE.md](../CLAUDE.md).
+Phase-specific instructions for the **Specification** phase. Extends [../SDLC.md](../SDLC.md).
 
 ## Purpose
 
@@ -26,14 +26,14 @@ This phase defines **what** we're building and **why**. Focus on clarity, measur
 **Stakeholders**: ask who uses, funds, operates, or is affected by the system. Record influence level honestly — it drives conflict resolution. Add entries to [`stakeholders.md`](stakeholders.md).
 
 **Goals**: decompose vague ideas into concrete, measurable outcomes. Use MoSCoW priority consistently.
-Status lifecycle: `Draft → Approved → Achieved → Deprecated`. Only the user can approve or deprecate. When all linked requirements reach `Implemented`, the agent reviews the success criteria and proposes `Achieved` — set only after user confirmation (status-propagation step of `/SDLC-execute-task`).
+Status lifecycle: `Draft → Approved → Achieved → Deprecated`. Only the user can approve or deprecate. When all linked requirements reach `Implemented`, the agent reviews the success criteria and proposes `Achieved` — set only after user confirmation (status-propagation step of `execute-task`).
 
 **User Stories**: use "As a [role], I want [capability], so that [benefit]." The role is a plain role name (not an STK id); it must be traceable to existing stakeholders via the `Source stakeholder` field (one or more STK ids), with no fixed cardinality in either direction. Acceptance criteria at the story level are high-level; detailed criteria live in requirements.
-Status lifecycle: `Draft → Approved → Implemented → Deprecated`. Only the user can approve or deprecate. The agent marks `Implemented` when all linked requirements reach `Implemented` (automated by the status-propagation step of `/SDLC-execute-task`).
+Status lifecycle: `Draft → Approved → Implemented → Deprecated`. Only the user can approve or deprecate. The agent marks `Implemented` when all linked requirements reach `Implemented` (automated by the status-propagation step of `execute-task`).
 
-**Requirements**: use clear, testable language (not "should be fast" — use "response time < 200ms at p95"). Choose the correct requirement class. Acceptance criteria carry stable `AC-kebab-name` IDs — naming rules in `CLAUDE.md`, change impact in the status-downgrade procedure of `/SDLC-elicit`.
+**Requirements**: use clear, testable language (not "should be fast" — use "response time < 200ms at p95"). Choose the correct requirement class. Acceptance criteria carry stable `AC-kebab-name` IDs — naming rules in `SDLC.md`, change impact in the status-downgrade procedure of `elicit`.
 Requirement classes: `REQ-F` Functional, `REQ-PERF` Performance, `REQ-SEC` Security, `REQ-REL` Reliability, `REQ-USA` Usability, `REQ-MNT` Maintainability, `REQ-PORT` Portability, `REQ-SCA` Scalability, `REQ-COMP` Compliance.
-Status lifecycle: `Draft → Approved → Implemented → Deprecated`. Only the user can approve or deprecate. The agent marks `Implemented` when all linked tasks reach Done (automated by the status-propagation step of `/SDLC-execute-task`).
+Status lifecycle: `Draft → Approved → Implemented → Deprecated`. Only the user can approve or deprecate. The agent marks `Implemented` when all linked tasks reach Done (automated by the status-propagation step of `execute-task`).
 
 **Assumptions**: always record the risk level (what happens if wrong?) and a verification plan when possible.
 Status lifecycle: `Unverified → Verified | Invalidated`. The agent marks `Verified` when the verification plan confirms the assumption. Only the user can mark `Invalidated` (triggers impact analysis on dependent artifacts).
@@ -70,7 +70,7 @@ When an artifact (goal, user story, requirement) is no longer relevant:
 1. Propose deprecation to the user with rationale and downstream impact.
 2. Wait for explicit approval.
 3. Change Status to `Deprecated` in the artifact file. Update its index row.
-4. Check for dependent artifacts — flag any that reference the deprecated item. For requirements, this includes verification links: tests carrying `Verifies:` markers and rows in the verification indexes (`3-code/verification.md`, `3-code/<component>/verification.md`) that reference the deprecated requirement. Their cleanup happens in the Code phase (`/SDLC-fix`); this procedure only surfaces them.
+4. Check for dependent artifacts — flag any that reference the deprecated item. For requirements, this includes verification links: tests carrying `Verifies:` markers and rows in the verification indexes (`3-code/verification.md`, `3-code/<component>/verification.md`) that reference the deprecated requirement. Their cleanup happens in the Code phase (`fix`); this procedure only surfaces them.
 
 ---
 
@@ -86,7 +86,7 @@ When an artifact (goal, user story, requirement) is no longer relevant:
 
 - Goals, user stories, constraints, assumptions, and requirements are referenced in design documents (`2-design/`)
 - Requirements determine the development tasks in `3-code/tasks.md`; each task references the requirements it fulfills
-- Acceptance criteria are verified by tests: tests reference them by `REQ-CLASS-name/AC-name` address, and the mapping is recorded in the verification indexes (see Testing Conventions in `3-code/CLAUDE.code.md`)
+- Acceptance criteria are verified by tests: tests reference them by `REQ-CLASS-name/AC-name` address, and the mapping is recorded in the verification indexes (see Testing Conventions in `3-code/SDLC.code.md`)
 
 ---
 
