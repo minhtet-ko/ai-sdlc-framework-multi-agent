@@ -101,6 +101,8 @@ class FrameworkTests(unittest.TestCase):
         for name, old, new, error in [
             ("AGENTS.md", "](SDLC.md)", "](missing.md)", "broken link"),
             ("3-code/tasks.md", "TASK-save-web", "TASK-save-api", "duplicate task"),
+            ("3-code/tasks.md", "| TASK-save-api | 2026", "| TASK-save-web | 2026", "cyclic dependency"),
+            ("3-code/tasks.md", "| TASK-save-api | 2026", "| TASK-unknown | 2026", "unknown dependencies"),
             ("1-spec/SDLC.spec.md", "](goals/GOAL-save-books.md)", "removed", "index row"),
             ("PROJECT.md", "1/2 tasks", "2/2 tasks", "task counts"),
             (".agents/skills/sdlc-init/SKILL.md", "workflows/init.md", "workflows/fix.md", "wrong workflow"),

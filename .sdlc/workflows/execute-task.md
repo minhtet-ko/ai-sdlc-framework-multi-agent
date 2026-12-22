@@ -194,7 +194,7 @@ Follow one of two paths based on complexity assessment. Throughout both paths, m
 
 #### Path A: Task is Manageable — Execute
 
-1. **Update status**: Set the task's Status to `In Progress` and update the `Updated` column with today's date in `tasks.md`.
+1. **Update status**: Set the task's Status to `In Progress` and update the `Updated` column with today's date in `tasks.md`. Re-open the task row and implementation log before writing code. If the row is not `In Progress` or the log is missing, stop and reconcile the interrupted start.
 
 2. **Check for design gaps before coding**: If you anticipate a significant divergence from the design documents (not from the task description — see the distinction in "Task Descriptions Are Indicative"), **stop and follow the Design Gap procedure** (below) before writing implementation code.
 

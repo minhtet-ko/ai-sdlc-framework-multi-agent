@@ -6,11 +6,12 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from export import FILES, ROOT, SLUGS
+from export import FILES, ROOT, SHARED, SLUGS
 
 
 def check(root):
     errors = []
+
     def expect(condition, name, reason):
         if not condition:
             errors.append(f"{name}: {reason}")
@@ -42,6 +43,10 @@ def check(root):
             if not path or "kebab-name" in path or ":" in path or any(c in path for c in "<>{}*"):
                 continue
             expect((root / name).parent.joinpath(path).exists(), name, f"broken link {path}")
+    if (root / "tools/release_guard.py").is_file():
+        for folder, expected in (("workflows", SLUGS), ("shared", SHARED)):
+            names = {path.stem for path in (root / ".sdlc" / folder).glob("*.md")}
+            expect(names == set(expected), folder, "distribution differs from export list")
     for entry in ("AGENTS.md", "CLAUDE.md"):
         for token in ("PROJECT.md", "SDLC.md", "COMPONENT.md", "BEGIN PROJECT INSTRUCTIONS", "END PROJECT INSTRUCTIONS"):
             expect(token in docs.get(entry, ""), entry, f"missing {token}")
@@ -60,6 +65,8 @@ def check(root):
             expect(path.name in {prefix.split("/")[-1] + slug for slug in SLUGS},
                    path.name, "unexpected reserved skill")
     state = docs.get("PROJECT.md", "")
+    expect(len(re.findall(r"^\*\*Summary\*\*: .+", state, re.M)) == 1,
+           "PROJECT.md", "expected one Summary")
     phases = re.findall(r"^\*\*Phase\*\*: (.*)$", state, re.M)
     expect(len(phases) == 1 and phases[0] in ("Not initialized", "Specification", "Design", "Code"),
            "PROJECT.md", "invalid Phase")
@@ -73,10 +80,30 @@ def check(root):
             expect((root / path).is_file(), path, "missing component file")
     rows = re.findall(r"^\|\s*(TASK-[\w-]+)\s*\|([^\n]+)", docs.get("3-code/tasks.md", ""), re.M)
     expect(len(rows) == len(dict(rows)), "3-code/tasks.md", "duplicate task ID")
+    dependencies = {}
+    for task, fields in rows:
+        columns = [field.strip() for field in fields.split("|")]
+        if len(columns) < 7:
+            errors.append(f"3-code/tasks.md: incomplete row {task}")
+            continue
+        dependencies[task] = set(re.findall(r"TASK-[a-z0-9-]+", columns[4]))
+    for task, deps in dependencies.items():
+        missing = deps - dependencies.keys()
+        expect(not missing, "3-code/tasks.md", f"{task} has unknown dependencies {sorted(missing)}")
+    remaining = set(dependencies)
+    while remaining:
+        ready = {task for task in remaining if not dependencies[task] & remaining}
+        if not ready:
+            errors.append(f"3-code/tasks.md: cyclic dependency blocks {sorted(remaining)}")
+            break
+        remaining -= ready
     progress = re.search(r"^\*\*Task progress\*\*: (\d+)/(\d+)", state, re.M)
     if progress:
         done = sum(bool(re.search(r"\|\s*Done\s*\|", row)) for _, row in rows)
         expect((done, len(rows)) == tuple(map(int, progress.groups())), "PROJECT.md", "task counts disagree")
+    planned = re.search(r"^\*\*Implementation plan\*\*: .*?, (\d+) tasks?", state, re.M)
+    if planned:
+        expect(int(planned[1]) == len(rows), "PROJECT.md", "implementation plan count disagrees")
     index = docs.get("1-spec/SDLC.spec.md", "")
     for folder in ("goals", "requirements", "constraints", "assumptions", "user-stories"):
         for path in (root / "1-spec" / folder).glob("*.md"):

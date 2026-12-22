@@ -149,13 +149,13 @@ After completing the gap analysis with no Critical findings remaining, inform th
 
 ### Current State Tracking
 
-Whenever the skill applies user-approved changes (creating, modifying, or deleting artifacts), update the `### Current State` subsection in `PROJECT.md` following the Current State Protocol in `SDLC.md`:
+Whenever the skill runs a gap analysis (including a standalone assessment) or applies user-approved artifact changes, update the `### Current State` subsection in `PROJECT.md` following the Current State Protocol in `SDLC.md`:
 
 1. **`**Spec artifacts**:` line** — list which artifact types have been worked on in the Specification phase (e.g., `**Spec artifacts**: Stakeholders defined; Goals and Assumptions drafted`). Update it incrementally as new types are touched.
 2. **`**Gap analysis**:` line** — when a gap analysis is run, (over)write the line in active form (see Assessment lines in the Current State Protocol), with today's date and the compact list of open issues (e.g., `**Gap analysis**: 2026-03-08 — fresh — open: Critical: GOAL-reporting has no user stories; Important: CON-gdpr has no derived requirement`, or `… — fresh — no issues` when the run found none).
 3. **Open-issue upkeep and staleness** — when an applied change directly corrects a listed issue, remove that issue from the list in the same operation; when the last one is removed, set the tail to `all issues resolved`. When a change goes beyond correcting listed issues, flip the marker to `stale (artifacts changed since)` (protocol rule 2) and remind the user that a fresh analysis is needed before advancing. If the project has already advanced beyond Specification and the `**Completeness assessment**:` line is in active form, flip it to `stale (spec changed since)` as well.
 
-Gap analysis can be run at any time during elicitation — it is useful as a mid-session checkpoint to identify blind spots early. However, a fresh gap analysis is **required before phase gate transition** (Spec → Design).
+Gap analysis can be run at any time during elicitation — it is useful as a mid-session checkpoint to identify blind spots early. Before reporting completion, re-open `PROJECT.md` from disk. Verify the saved assessment date, freshness, issues, summary and artifact statuses against the completed analysis and indexes. A proposed state block in a chat response does not persist an assessment. If writing is unavailable, identify the pending update and report the assessment as unrecorded. Apply the gate and explicit exception rules in `SDLC.md` before starting design.
 
 ### Rules
 
