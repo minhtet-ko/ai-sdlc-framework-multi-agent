@@ -8,7 +8,9 @@ This file is Upstream-only (see `FRAMEWORK.md`): it exists in the framework repo
 
 ## [Unreleased]
 
-### Multi-Agent Edition — proposed v2.0.0
+## [2.0.0] - 2026-12-22
+
+### Multi-Agent Edition
 
 - Check saved plan links and requirement/index status agreement. Require observed test results and review of linked tasks before advancing requirements.
 - Split project state and framework rules into `PROJECT.md` and `SDLC.md`.

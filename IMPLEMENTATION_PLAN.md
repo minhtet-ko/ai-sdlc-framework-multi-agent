@@ -2,9 +2,9 @@
 
 ## Execution plan
 
-**Status** — Candidate implemented on [the fork branch](https://github.com/minhtet-ko/ai-sdlc-framework-multi-agent/tree/feature/multi-agent-support). See the execution log and [verification report](docs/verification.md).
+**Status** — [v2.0.0 Multi-Agent Edition](https://github.com/minhtet-ko/ai-sdlc-framework-multi-agent/releases/tag/v2.0.0). See the execution log and [verification report](docs/verification.md).
 **Baseline** — [pangon/ai-sdlc-framework v1.0.0](https://github.com/pangon/ai-sdlc-framework/tree/5299e5c1bdde158669410ad49aec04f83e8091c2), commit `5299e5c1bdde158669410ad49aec04f83e8091c2`.
-**Release control** — Publication requires explicit owner approval. No release tag has been created.
+**Release control** — The owner authorized merging PR #1 and publishing v2.0.0 on the fork.
 
 The first release succeeds when Claude Code can start a project, Codex can continue it in a fresh session, and Claude can resume with the same requirements, decisions, task progress and verification evidence. The reverse handoff must also work. A ChatGPT user with supplied files must be able to follow the same procedures and identify what is missing.
 
@@ -120,7 +120,7 @@ For each workflow below use the specified slug under `.sdlc/workflows/`. Compare
 | [x] | T23 | — | Update README, getting-started, Claude, Codex and adapter-author guides. Document tagged adoption with hidden files, manual copy, maintenance exclusions and existing-project migration. | Follow both adoption routes on disposable copies. Each has nine skills per agent, no release skill, no sample tasks and intact shared files. |
 | [x] | T24 | T23 | Adapt the maintainer release guard to the fork name, expected repository identity, maintainer markers and pristine `PROJECT.md`. Retain license, NOTICE, attribution and change history. | A downstream copy with a leftover release skill still refuses release. A dry run in the fork targets only the fork. |
 | [x] | T25 | T24 | Prepare a fork-only review with changelog, migration guide, compatibility matrix and test evidence. Propose `v2.0.0` because existing projects must migrate. Check tag availability and reconcile any fork-main changes before merging. | Review confirms the base repository is the fork. The release candidate passes all checks and version fields match the proposed tag. |
-| [ ] | T26 | T25 | Once authorized to publish, merge into the fork, tag the tested commit and publish release notes with baseline credit, limitations and rollback instructions. | Verify the published archive in a fresh directory, run adoption checks again and record tag, commit and release URL. |
+| [x] | T26 | T25 | Once authorized to publish, merge into the fork, tag the tested commit and publish release notes with baseline credit, limitations and rollback instructions. | Verify the published archive in a fresh directory, run adoption checks again and record tag, commit and release URL. |
 
 **Exit** — A developer can start from the published fork and switch agents without losing project context.
 
@@ -188,10 +188,10 @@ Append one row per completed or blocked task. Store detailed transcripts outside
 | T20 | 2026-12-22 | Maintainer | Done | 424f40e | migrated four fixtures with repeat, collision and rollback checks. |
 | T21 | 2026-12-22 | Maintainer | Done | [V02 and V03](docs/verification.md) | Claude resumed planning and executed the API task. Codex corrected scope and requirement status. Independent checks passed all 17 sample tests with progress preserved at 1/3. |
 | T22 | 2026-12-22 | Maintainer | Done | Verification report | Negative cases and file-only simulation documented. Conflict handling assessed by walkthrough. |
-| T23 | 2026-12-22 | Terra | Done | Verification report | Manual and scripted adoption exports match. Tagged checkout deferred until publication. |
+| T23 | 2026-12-22 | Terra | Done | Verification report | Manual and scripted adoption exports match. Tagged adoption is covered by T26. |
 | T24 | 2026-12-22 | Maintainer | Done | 424f40e | local release preflight passed. Wrong remote and downstream leftovers rejected. |
-| T25 | 2026-12-22 | Maintainer | Done | [Draft PR #1](https://github.com/minhtet-ko/ai-sdlc-framework-multi-agent/pull/1) | Fork base and head confirmed. Candidate CI passed. Proposed v2.0.0 tag is available. |
-| T26 | 2026-12-22 | Maintainer | Blocked | Verification report | Await explicit owner approval before merging, tagging or publishing. |
+| T25 | 2026-12-22 | Maintainer | Done | [PR #1](https://github.com/minhtet-ko/ai-sdlc-framework-multi-agent/pull/1) | Fork base and head confirmed. CI and tag availability checked. |
+| T26 | 2026-12-22 | Maintainer | Done | [v2.0.0](https://github.com/minhtet-ko/ai-sdlc-framework-multi-agent/releases/tag/v2.0.0) | See the release record for the merge commit and published archive checks. |
 
 ## 6. References
 

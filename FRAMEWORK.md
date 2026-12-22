@@ -1,6 +1,6 @@
 # Framework Boundary
 
-**Version**: minhtet-ko/ai-sdlc-framework-multi-agent@2.0.0-rc.1
+**Version**: minhtet-ko/ai-sdlc-framework-multi-agent@2.0.0
 
 **Baseline**: [pangon/ai-sdlc-framework@1.0.0](https://github.com/pangon/ai-sdlc-framework/tree/5299e5c1bdde158669410ad49aec04f83e8091c2) (`5299e5c1bdde158669410ad49aec04f83e8091c2`)
 

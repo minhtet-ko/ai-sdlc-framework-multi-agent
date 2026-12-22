@@ -2,18 +2,18 @@
 
 A repository-based process for specification, design, implementation and deployment with AI assistance. This multi-agent fork builds on [pangon/ai-sdlc-framework](https://github.com/pangon/ai-sdlc-framework) v1.0.0. See [NOTICE](NOTICE) and [CONTRIBUTORS](CONTRIBUTORS.md) for attribution. Shared rules, workflows and project state give agents a common source of context across sessions.
 
-This is a **2.0.0-rc.1 candidate**, not a published release. Native discovery passed in both clients. Both handoff scenarios passed after review and corrections. Verify saved state and actual test output when switching clients. Use one writer at a time for shared indexes.
+**[v2.0.0 — Multi-Agent Edition](https://github.com/minhtet-ko/ai-sdlc-framework-multi-agent/releases/tag/v2.0.0)** Native discovery passed in both clients. Both handoff scenarios passed after review and corrections. Verify saved state and actual test output when switching clients. Use one writer at a time for shared indexes.
 
 ## Adoption
 
 For a new project, obtain a source checkout and run `python3 tools/export.py DEST` from its root, with `DEST` a new directory. The export includes hidden adapter directories and excludes maintainer-only material, including the release skill. Review the result before starting work. It contains blank project templates, not sample tasks.
 
-Use the candidate branch for evaluation. After v2.0.0 is published, check out that tag instead.
+Use the versioned tag for a reproducible export.
 
 ```sh
 git clone https://github.com/minhtet-ko/ai-sdlc-framework-multi-agent.git framework-source
 cd framework-source
-git checkout feature/multi-agent-support  # candidate branch today; use v2.0.0 after release
+git checkout v2.0.0
 python3 tools/export.py ../my-project
 ```
 

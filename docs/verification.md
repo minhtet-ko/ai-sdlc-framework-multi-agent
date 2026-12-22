@@ -1,6 +1,6 @@
 # Multi-Agent Edition verification
 
-Candidate branch `feature/multi-agent-support`. The framework checkout stays pristine. Live tests use separate exports with synthetic reading-list data. Each handoff starts a new client session in the same sample checkout, without supplying the previous conversation.
+Verification for the v2.0.0 Multi-Agent Edition. The framework checkout stays pristine. Live tests use separate exports with synthetic reading-list data. Each handoff starts a new client session in the same sample checkout, without supplying the previous conversation.
 
 ## Reproducible checks
 
