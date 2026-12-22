@@ -119,7 +119,7 @@ For each workflow below use the specified slug under `.sdlc/workflows/`. Compare
 |---|---|---|---|---|
 | [x] | T23 | — | Update README, getting-started, Claude, Codex and adapter-author guides. Document tagged adoption with hidden files, manual copy, maintenance exclusions and existing-project migration. | Follow both adoption routes on disposable copies. Each has nine skills per agent, no release skill, no sample tasks and intact shared files. |
 | [x] | T24 | T23 | Adapt the maintainer release guard to the fork name, expected repository identity, maintainer markers and pristine `PROJECT.md`. Retain license, NOTICE, attribution and change history. | A downstream copy with a leftover release skill still refuses release. A dry run in the fork targets only the fork. |
-| [ ] | T25 | T24 | Prepare a fork-only review with changelog, migration guide, compatibility matrix and test evidence. Propose `v2.0.0` because existing projects must migrate. Check tag availability and reconcile any fork-main changes before merging. | Review confirms the base repository is the fork. The release candidate passes all checks and version fields match the proposed tag. |
+| [x] | T25 | T24 | Prepare a fork-only review with changelog, migration guide, compatibility matrix and test evidence. Propose `v2.0.0` because existing projects must migrate. Check tag availability and reconcile any fork-main changes before merging. | Review confirms the base repository is the fork. The release candidate passes all checks and version fields match the proposed tag. |
 | [ ] | T26 | T25 | Once authorized to publish, merge into the fork, tag the tested commit and publish release notes with baseline credit, limitations and rollback instructions. | Verify the published archive in a fresh directory, run adoption checks again and record tag, commit and release URL. |
 
 **Exit** — A developer can start from the published fork and switch agents without losing project context.
@@ -186,11 +186,11 @@ Append one row per completed or blocked task. Store detailed transcripts outside
 | T18 | 2026-12-22 | Terra | Done | docs/chatgpt.md | text-only exercise requested missing files and produced a scoped patch. Web UI untested. |
 | T19 | 2026-12-22 | Maintainer | Done | 424f40e | CI passed and regression suite expanded. See docs/verification.md. |
 | T20 | 2026-12-22 | Maintainer | Done | 424f40e | migrated four fixtures with repeat, collision and rollback checks. |
-| T21 | 2026-12-22 | Maintainer | Blocked | Verification report | Partial. Discovery passed, and Codex consumed Claude artifacts. Full Claude execution excluded from further testing. |
+| T21 | 2026-12-22 | Maintainer | Blocked | Verification report | Partial. Codex advanced the Claude specification to Code. Reverse execution stopped. The full return handoff remains unverified. |
 | T22 | 2026-12-22 | Maintainer | Done | Verification report | Negative cases and file-only simulation documented. Conflict handling assessed by walkthrough. |
 | T23 | 2026-12-22 | Terra | Done | Verification report | Manual and scripted adoption exports match. Tagged checkout deferred until publication. |
 | T24 | 2026-12-22 | Maintainer | Done | 424f40e | local release preflight passed. Wrong remote and downstream leftovers rejected. |
-| T25 | 2026-12-22 | Maintainer | In Progress | Verification report | Candidate review in progress. Proposed v2.0.0 tag is available. |
+| T25 | 2026-12-22 | Maintainer | Done | [Draft PR #1](https://github.com/minhtet-ko/ai-sdlc-framework-multi-agent/pull/1) | Fork base and head confirmed. Candidate CI passed. Proposed v2.0.0 tag is available. |
 | T26 | 2026-12-22 | Maintainer | Blocked | Verification report | Await explicit owner approval before merging, tagging or publishing. |
 
 ## 6. References
