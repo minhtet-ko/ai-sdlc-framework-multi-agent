@@ -1,6 +1,6 @@
 # Shared Rules: Implementation Log
 
-_Included by `SDLC-execute-task` (task logs) and `SDLC-fix` (fix logs). Read when the including skill directs here. Location, naming, template, and log-file setup are defined by each including skill; the rules below govern the log's content and lifecycle._
+_Included by `execute-task` (task logs) and `fix` (fix logs). Read when the including skill directs here. Location, naming, template, and log-file setup are defined by each including skill; the rules below govern the log's content and lifecycle._
 
 Every run must produce a durable log of the non-trivial operations and evaluations made during it. The log is the paper trail a future reviewer or agent reads to understand what was done and why. The log is **append-only**: once the Understanding section has been populated and an entry has been written to the Execution log, they are never edited or removed — new entries are only appended.
 
@@ -13,7 +13,7 @@ The goal is to preserve the **important operations** and the **important evaluat
 - **Every file write, create, or delete** as a `[WRITE]` entry — include the path and a one-line summary of what changed and why. Do not paste full diffs.
 - **Every question asked to the user** as a `[Q&A]` entry — include both the question and the user's answer (verbatim or faithfully paraphrased).
 - **Every reconsideration or mid-flight change of plan** as a `[RECONSIDER]` entry — what shifted and why.
-- **Every problem detected** as a `[PROBLEM]` entry, and the corresponding fix as a `[FIX]` entry referencing it. (In fix logs, `[FIX]` marks in-flight corrections during the run — distinct from the SDLC-fix skill itself, which is the outer context of the whole log.)
+- **Every problem detected** as a `[PROBLEM]` entry, and the corresponding fix as a `[FIX]` entry referencing it. (In fix logs, `[FIX]` marks in-flight corrections during the run — distinct from the `fix` skill itself, which is the outer context of the whole log.)
 - **Every design gap** surfaced via the Design Gap Procedure as a `[DESIGN-GAP]` entry — include the resolution (design-document update, new decision, deviation accepted, etc.).
 - **Every tension between authoritative sources** surfaced to the user as a `[TENSION]` entry — include the resolution.
 - **Test-run outcomes worth preserving** (failures with root cause, debug iterations, the final green run) as `[TEST]` entries.

@@ -1,6 +1,6 @@
 # Shared Procedure: Development Environment Evaluation
 
-_Included by `SDLC-execute-task` and `SDLC-fix`. Read when the including skill directs here._
+_Included by `execute-task` and `fix`. Read when the including skill directs here._
 
 Assess whether the work requires **development environment setup or interaction** — runtime isolation, version management, package installation, build tooling, test infrastructure, or similar concerns.
 
