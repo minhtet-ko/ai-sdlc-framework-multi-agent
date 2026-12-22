@@ -1,4 +1,4 @@
-Phase-specific instructions for the **Code** phase. Extends [../CLAUDE.md](../CLAUDE.md).
+Phase-specific instructions for the **Code** phase. Extends [../SDLC.md](../SDLC.md).
 
 ## Purpose
 
@@ -11,6 +11,12 @@ This phase contains the **implementation**. Focus on clean, tested, maintainable
 <!-- Add an entry for each component/codebase -->
 
 ---
+
+## Component Discovery and Format
+
+Discover components by the presence of `3-code/<component>/COMPONENT.md` in an immediate child directory. Explicitly read that file for every affected component, even from a root session. Component `CLAUDE.md` and `AGENTS.md` point to it. Neither adapter establishes a component or holds a second decisions index.
+
+Use the [decomposition template](../.sdlc/workflows/decompose.md) for the display name, responsibility, technology, boundaries, interfaces, requirements addressed, relevant decisions and local rules. Keep requirement and decision links relative to the component file. Maintain one entry per component above, synchronize the component list in `PROJECT.md`, and keep verification evidence in the corresponding `verification.md`.
 
 ## Component Isolation
 
@@ -26,7 +32,7 @@ All source code, configuration, and assets for a component **must reside within 
 
 Scripts and commands for each component are documented in that component's own codebase (package.json, Makefile, README, or equivalent). Check there first.
 
-When invoking any command, apply active decisions from the component's `CLAUDE.md` whose trigger conditions match.
+When invoking any command, apply active decisions from the component's `COMPONENT.md` whose trigger conditions match.
 
 ---
 
@@ -34,7 +40,7 @@ When invoking any command, apply active decisions from the component's `CLAUDE.m
 
 All development tasks are tracked in [`tasks.md`](tasks.md).
 
-To create the initial implementation plan (phased tasks from design artifacts), run `/SDLC-implementation-plan`. This should be done after `/SDLC-decompose` and before starting any coding work.
+To create the initial implementation plan (phased tasks from design artifacts), run `implementation-plan`. This should be done after `decompose` and before starting any coding work.
 
 ---
 
@@ -42,8 +48,8 @@ To create the initial implementation plan (phased tasks from design artifacts), 
 
 Each task execution and each fix execution produces a durable log under [`implementation-log/`](implementation-log/). There is one log file per task or fix:
 
-- **Task logs** — file name `<TASK-ID>.md` (e.g., `TASK-model-service-list.md`). Created and maintained by the `SDLC-execute-task` skill.
-- **Fix logs** — file name `<FIX-ID>.md` (e.g., `FIX-asset-list-pagination-off-by-one.md`). Created and maintained by the `SDLC-fix` skill.
+- **Task logs** — file name `<TASK-ID>.md` (e.g., `TASK-model-service-list.md`). Created and maintained by the `execute-task` skill.
+- **Fix logs** — file name `<FIX-ID>.md` (e.g., `FIX-asset-list-pagination-off-by-one.md`). Created and maintained by the `fix` skill.
 
 Each log captures the synthesized understanding of the task or fix followed by a chronological append-only record of non-trivial operations and evaluations performed during execution (writes, questions to the user, reconsiderations, problems, in-flight corrections, design gaps, tensions, test outcomes).
 
@@ -81,7 +87,7 @@ One row per (requirement, acceptance criterion, test) triple, grouped by require
 | Kind | `unit` \| `integration` \| `e2e` \| `manual` |
 | Added | Date the row was recorded |
 
-Markers and index rows are two views of the same links and are maintained **together, in the same operation as the test change** — adding, renaming, moving, or deleting a requirement-verifying test updates the owning index in the same operation (procedures: `/SDLC-execute-task`, `/SDLC-fix`). `/SDLC-validate` checks marker ↔ index synchronization and reports coverage health. Coverage is **health, not a gate**: requirement status (`Implemented`) remains driven by task completion, and coverage gaps are reported, never blocking.
+Markers and index rows are two views of the same links and are maintained **together, in the same operation as the test change** — adding, renaming, moving, or deleting a requirement-verifying test updates the owning index in the same operation (procedures: `execute-task`, `fix`). `validate` checks marker ↔ index synchronization and reports coverage health. Coverage is **health, not a gate**: requirement status (`Implemented`) remains driven by task completion, and coverage gaps are reported, never blocking.
 
 ---
 
@@ -89,4 +95,4 @@ Markers and index rows are two views of the same links and are maintained **toge
 
 - Implementation follows designs in `2-design/`
 - Tests verify requirements from `1-spec/` — each requirement-verifying test carries a `Verifies:` marker and a row in a verification index (see Testing Conventions)
-- Infrastructure code goes in `4-deploy/`; when a coding task modifies IaC, the deploy phase instructions ([`CLAUDE.deploy.md`](../4-deploy/CLAUDE.deploy.md)) apply as well
+- Infrastructure code goes in `4-deploy/`; when a coding task modifies IaC, the deploy phase instructions ([`SDLC.deploy.md`](../4-deploy/SDLC.deploy.md)) apply as well

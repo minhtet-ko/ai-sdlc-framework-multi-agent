@@ -1,4 +1,4 @@
-Phase-specific instructions for the **Design** phase. Extends [../CLAUDE.md](../CLAUDE.md).
+Phase-specific instructions for the **Design** phase. Extends [../SDLC.md](../SDLC.md).
 
 ## Purpose
 
@@ -6,14 +6,14 @@ This phase defines **how** we're building the system. Focus on the architecture,
 
 ## Design Documents Index
 
-The design surface is project-defined: `architecture.md` is mandatory and always present; every other document is selected and created during design work (see `/SDLC-design`), from [`_template.md`](_template.md). This index is the single source of truth for which design documents the project maintains.
+The design surface is project-defined: `architecture.md` is mandatory and always present; every other document is selected and created during design work (see `design`), from [`_template.md`](_template.md). This index is the single source of truth for which design documents the project maintains.
 
 | File | Purpose | Status |
 |------|---------|--------|
 | [`architecture.md`](architecture.md) | System architecture: components, responsibilities, interactions | Stub |
-<!-- Add a row for each design document created, in the same operation as the document change. If a listed document turns out not to be needed, remove its row and delete the file — a design change that follows the /SDLC-design procedures. -->
+<!-- Add a row for each design document created, in the same operation as the document change. If a listed document turns out not to be needed, remove its row and delete the file — a design change that follows the design procedures. -->
 
-Each document carries a `**Status**:` field — `Stub` (placeholder) | `Draft` (content in progress) | `Approved (YYYY-MM-DD)` — maintained through the `/SDLC-design` procedures together with its index row; modifying an `Approved` document reverts it to `Draft`.
+Each document carries a `**Status**:` field — `Stub` (placeholder) | `Draft` (content in progress) | `Approved (YYYY-MM-DD)` — maintained through the `design` procedures together with its index row; modifying an `Approved` document reverts it to `Draft`.
 
 ## Document Granularity
 

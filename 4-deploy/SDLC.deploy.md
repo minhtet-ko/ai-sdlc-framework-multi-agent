@@ -1,4 +1,4 @@
-Phase-specific instructions for the **Deploy** phase. Extends [../CLAUDE.md](../CLAUDE.md).
+Phase-specific instructions for the **Deploy** phase. Extends [../SDLC.md](../SDLC.md).
 
 ## Purpose
 
@@ -12,7 +12,7 @@ This phase handles **deployment and operations**. Focus on reliability, repeatab
 | [`scripts/`](scripts/) | Deployment and operational scripts |
 | [`runbooks/`](runbooks/) | Operational procedures, from [`runbooks/_template.md`](runbooks/_template.md) |
 
-There is no dedicated deploy skill: planned deploy work (IaC tasks, runbook tasks, manual-testing readiness tasks) is executed via `/SDLC-execute-task`, and ad-hoc deploy changes via `/SDLC-fix` — both apply these phase instructions alongside their own (their "Deploy awareness" rule points here).
+There is no dedicated deploy skill: planned deploy work (IaC tasks, runbook tasks, manual-testing readiness tasks) is executed via `execute-task`, and ad-hoc deploy changes via `fix` — both apply these phase instructions alongside their own (their "Deploy awareness" rule points here).
 
 ---
 
@@ -52,7 +52,7 @@ There is no dedicated deploy skill: planned deploy work (IaC tasks, runbook task
 7. Manual-test scenarios may be referenced by rows of the global verification index (`3-code/verification.md`) — when renaming, removing, or repurposing a scenario, update the referencing rows in the same operation.
 
 ### Common Decision Triggers
-When a significant decision emerges, follow [CLAUDE.md — Decisions](../CLAUDE.md#recording-deprecating-or-superseding-decisions). Common triggers: secret management, environment promotion rules, rollback procedures, IaC tooling, CI/CD conventions.
+When a significant decision emerges, follow [SDLC.md — Decisions](../SDLC.md#recording-deprecating-or-superseding-decisions). Common triggers: secret management, environment promotion rules, rollback procedures, IaC tooling, CI/CD conventions.
 
 ---
 

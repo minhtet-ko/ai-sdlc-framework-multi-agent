@@ -8,6 +8,20 @@ This file is Upstream-only (see `FRAMEWORK.md`): it exists in the framework repo
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-22
+
+### Multi-Agent Edition
+
+- Check saved plan links and requirement/index status agreement. Require observed test results and review of linked tasks before advancing requirements.
+- Split project state and framework rules into `PROJECT.md` and `SDLC.md`.
+- Share nine workflows and four procedures across Claude Code and Codex. Add file-based ChatGPT guidance.
+- Discover components by `COMPONENT.md`. Preserve the four phase directories, approval gates and verification model.
+- Add project export, structural checks, migration rehearsals and fork-specific release safeguards.
+
+### Migration
+
+Existing v1.0.0 projects require [migration](docs/migration.md) before adopting this edition. Back up project-owned files and indexes first. Earlier entries describe the original pangon framework.
+
 ## [1.0.0] - 2026-08-23
 
 First versioned release. The framework as released here comprises:

@@ -1,3 +1,5 @@
+> Historical rationale inherited from pangon/ai-sdlc-framework v1.0.0. References to Claude-specific operation describe the original design; the current multi-agent layout is documented in [README.md](README.md) and [FRAMEWORK.md](FRAMEWORK.md).
+
 # Project Rationale
 
 ## What Is *AI SDLC Framework*

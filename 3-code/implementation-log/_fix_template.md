@@ -1,5 +1,5 @@
 <!--
-Template used by the SDLC-fix skill when it creates a new fix-log file. Copy this file
+Template used by the fix skill when it creates a new fix-log file. Copy this file
 to `FIX-<kebab-slug>.md` in the same directory, then fill in the placeholders (wrapped
 in `<...>`) as the skill progresses. Do not add this comment block to the copy.
 
@@ -62,7 +62,7 @@ Each entry starts with a date, a tag in square brackets, and a short title. Use 
 - `[Q&A]` — a question was asked to the user. Include the question and the user's answer (verbatim or faithfully paraphrased).
 - `[RECONSIDER]` — a change of plan or approach mid-flight. Describe what shifted and why.
 - `[PROBLEM]` — a problem was detected (test failure, unexpected state, broken assumption, etc.).
-- `[FIX]` — an intra-run correction was applied to address a detected problem. Reference the `[PROBLEM]` entry it addresses. (This tag marks in-flight corrections during the skill run; it is distinct from the SDLC-fix skill itself, which is the outer context of the whole log.)
+- `[FIX]` — an intra-run correction was applied to address a detected problem. Reference the `[PROBLEM]` entry it addresses. (This tag marks in-flight corrections during the skill run; it is distinct from the fix skill itself, which is the outer context of the whole log.)
 - `[DESIGN-GAP]` — a divergence between design documents and implementation needs was surfaced. Record the resolution (design-document update, new decision, etc.).
 - `[TENSION]` — a tension between authoritative sources was surfaced to the user. Record the resolution.
 - `[TEST]` — a test-run outcome worth capturing (failures, debug iterations, final green run).

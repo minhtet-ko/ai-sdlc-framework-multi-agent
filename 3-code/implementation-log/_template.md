@@ -1,5 +1,5 @@
 <!--
-Template used by the SDLC-execute-task skill when it creates a new implementation-log
+Template used by the execute-task skill when it creates a new implementation-log
 file. Copy this file to `<TASK-ID>.md` in the same directory, then fill in the placeholders
 (wrapped in `<...>`) as the skill progresses. Do not add this comment block to the copy.
 
