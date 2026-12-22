@@ -11,8 +11,9 @@ You are releasing a new version of the AI SDLC Framework from its own repository
 
 This skill applies only to the **framework repository**. Before doing anything, verify:
 
+- Run `python3 tools/release_guard.py` from the fork root. Stop on failure, including a missing script or a remote other than `minhtet-ko/ai-sdlc-framework-multi-agent`. Never target the original repository.
 - `CHANGELOG.md` and `RATIONALE.md` exist, and `README.md` is titled "AI SDLC Framework".
-- `**Phase**:` in the Current State section of `CLAUDE.md` is `Not initialized`.
+- `**Phase**:` in the Current State section of `PROJECT.md` is `Not initialized`.
 
 If any check fails, you are most likely inside an **instantiated project** where the Quick Start `rm` step was skipped: stop, explain this, and suggest removing `.claude/skills/SDLC-release/` (and any other leftover Upstream-only files) instead of releasing.
 
@@ -33,8 +34,8 @@ Versions only increase; a published tag is never moved or reused.
 ### Workflow
 
 1. **Preconditions**: run the scope guard. Verify the working tree is clean (`git status`) — everything the release ships must already be committed. Read the current version from the `**Version**:` line in the `FRAMEWORK.md` header.
-2. **Review what is being released**: list the changes since the last release — `git log v<current>..HEAD --oneline` if the tag is available locally, otherwise the commits since the previous release commit. Cross-check against the `## [Unreleased]` section of `CHANGELOG.md`; draft entries for anything missing and reconcile with the user.
-3. **Propose the bump**: classify the changes per the semantics above, propose MAJOR/MINOR/PATCH with reasoning, and ask the user to confirm the new version number.
+2. **Review what is being released**: list the changes since the last release — `git log v<current>..HEAD --oneline` if the tag is available locally, otherwise the commits since the previous release commit (use `5299e5c` for the first fork release). Cross-check against the `## [Unreleased]` section of `CHANGELOG.md`; draft entries for anything missing and reconcile with the user.
+3. **Propose the bump**: classify the changes per the semantics above, propose MAJOR/MINOR/PATCH with reasoning, and ask the user to confirm the new version number. A candidate stamp is not a published tag. Require explicit publication approval before merging, tagging or publishing.
 4. **Finalize the changelog**: turn `## [Unreleased]` into `## [X.Y.Z] - YYYY-MM-DD` (leaving a fresh empty `## [Unreleased]` above it), completing entries and the `### Migration` subsection where required.
 5. **Update the stamp**: set the `**Version**:` line in the `FRAMEWORK.md` header to the new version.
 6. **Release commit**: commit the changelog and stamp changes together with the message `Release vX.Y.Z`.
@@ -47,4 +48,4 @@ Versions only increase; a published tag is never moved or reused.
 
 - The stamp in `FRAMEWORK.md` is guaranteed accurate only at release commits; never bump it outside this workflow.
 - Never rewrite a released changelog section except to fix typos; corrections to a release's content are a new release.
-- All output in English (Language Policy in `CLAUDE.md`).
+- All output in English (Language Policy in `SDLC.md`).

@@ -63,6 +63,6 @@ def populate(root: Path, phase: str) -> None:
     write('3-code/implementation-log/TASK-save-api.md', '# TASK-save-api\n\n2026-01-04: Implemented synthetic API task; local check passed.\n')
     insert('3-code/CLAUDE.code.md', '<!-- Add an entry for each component/codebase -->',
            '- [api](api/CLAUDE.md)\n- [web](web/CLAUDE.md)\n')
-    write('3-code/api/check.py', '# Verifies: REQ-F-save-book AC-save\ndef test_save():\n    assert "book" in ["book"]\n')
+    write('3-code/api/check.py', '# Verifies: REQ-F-save-book/AC-save\ndef test_save():\n    assert "book" in ["book"]\n')
     with (root / '3-code/api/verification.md').open('a') as table:
-        table.write('| [REQ-F-save-book](../../1-spec/requirements/REQ-F-save-book.md) | AC-save | 3-code/api/check.py::test_save | Automated | 2026-01-04 |\n')
+        table.write('| [REQ-F-save-book](../../1-spec/requirements/REQ-F-save-book.md) | AC-save | 3-code/api/check.py::test_save | unit | 2026-01-04 |\n')
