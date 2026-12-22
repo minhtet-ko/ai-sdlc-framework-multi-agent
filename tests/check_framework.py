@@ -108,7 +108,15 @@ def check(root):
     for folder in ("goals", "requirements", "constraints", "assumptions", "user-stories"):
         for path in (root / "1-spec" / folder).glob("*.md"):
             if not path.name.startswith("_"):
-                expect(index.count(f"]({folder}/{path.name})") == 1, path.name, "expected one index row")
+                link = f"]({folder}/{path.name})"
+                matching = [line for line in index.splitlines() if line.startswith("|") and link in line]
+                expect(len(matching) == 1, path.name, "expected one index row")
+                if folder == "requirements" and len(matching) == 1:
+                    status = re.search(r"^(?:\*\*Status\*\*|Status):[ \t]*(.+)$", path.read_text(), re.M)
+                    if status:
+                        cells = [c.strip() for c in matching[0].split("|")]
+                        expect(len(cells) > 5 and cells[5] == status[1].strip(), path.name,
+                               "requirement status disagrees with specification index")
     return errors
 
 

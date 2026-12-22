@@ -120,6 +120,13 @@ class FrameworkTests(unittest.TestCase):
                 self.assertEqual(snapshot(self.dest), before)
                 path.write_text(original)
 
+    def test_shared_requirement_status_after_partial_execution(self):
+        migrate(self.fixture("Code"), self.dest)
+        req = self.dest / "1-spec/requirements/REQ-F-save-book.md"
+        self.assertEqual(check(self.dest), [])
+        req.write_text(req.read_text().replace("Status: Approved", "**Status**: Implemented (2026-01-04)"))
+        self.assertIn("requirement status disagrees", "\n".join(check(self.dest)))
+
     def test_custom_rules_and_conflicts(self):
         src = self.fixture("Code")
         root = src / "CLAUDE.md"

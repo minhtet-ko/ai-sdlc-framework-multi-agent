@@ -2,7 +2,7 @@
 
 A repository-based process for specification, design, implementation and deployment with AI assistance. This multi-agent fork builds on [pangon/ai-sdlc-framework](https://github.com/pangon/ai-sdlc-framework) v1.0.0. See [NOTICE](NOTICE) and [CONTRIBUTORS](CONTRIBUTORS.md) for attribution. Shared rules, workflows and project state give agents a common source of context across sessions.
 
-This is a **2.0.0-rc.1 candidate**, not a published release. Native discovery passed in both clients. Full cross-client task execution remains unverified. Use one writer at a time for shared indexes.
+This is a **2.0.0-rc.1 candidate**, not a published release. Native discovery passed in both clients. Both handoff scenarios passed after review and corrections. Verify saved state and actual test output when switching clients. Use one writer at a time for shared indexes.
 
 ## Adoption
 

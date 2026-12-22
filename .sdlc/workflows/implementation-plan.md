@@ -212,6 +212,10 @@ After writing tasks, update the `### Current State` subsection in `PROJECT.md` f
 - Add (or update) the `**Implementation plan**:` line, e.g., `**Implementation plan**: created 2026-03-12 — N phases, M tasks`.
 - Add or update the `**Task progress**:` line using the preserved and new task rows. Count `Done` rows and all task rows directly from the resulting table. Derive the current phase from the earliest plan phase with a task whose status is other than `Done`, `Cancelled`, or `Decomposed`. Use the same total for both status lines.
 
+#### 4. Verify the saved plan
+
+Reopen `3-code/tasks.md` and `PROJECT.md`. Resolve each Req link from the directory containing the task table. From `3-code/tasks.md` the prefix is `../1-spec/requirements/`. Component files are one level deeper, so copying their `../../1-spec/` links into the task table breaks them. Confirm each resolved file exists, check the dependency order and compare the saved task counts to Current State. Correct any broken links before reporting success.
+
 ### Interaction Style
 
 - Present the full plan at once — do not drip-feed phases one at a time.

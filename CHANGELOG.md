@@ -10,6 +10,7 @@ This file is Upstream-only (see `FRAMEWORK.md`): it exists in the framework repo
 
 ### Multi-Agent Edition — proposed v2.0.0
 
+- Check saved plan links and requirement/index status agreement. Require observed test results and review of linked tasks before advancing requirements.
 - Split project state and framework rules into `PROJECT.md` and `SDLC.md`.
 - Share nine workflows and four procedures across Claude Code and Codex. Add file-based ChatGPT guidance.
 - Discover components by `COMPONENT.md`. Preserve the four phase directories, approval gates and verification model.

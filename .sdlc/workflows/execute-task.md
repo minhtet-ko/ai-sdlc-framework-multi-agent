@@ -199,6 +199,7 @@ Follow one of two paths based on complexity assessment. Throughout both paths, m
 2. **Check for design gaps before coding**: If you anticipate a significant divergence from the design documents (not from the task description — see the distinction in "Task Descriptions Are Indicative"), **stop and follow the Design Gap procedure** (below) before writing implementation code.
 
 3. **Implement**:
+   - Check the owner of each deliverable against the selected task, downstream tasks and component boundaries. Do not implement a downstream task's deliverables in this component. If a dependency prevents isolated testing, report it before expanding scope.
    - Respect the component isolation rules in `3-code/SDLC.code.md`.
    - Write clear, self-documenting code following language/framework conventions and established best practices (e.g., SOLID principles, DRY, separation of concerns, meaningful naming, proper error handling, security best practices).
    - Prefer splitting code across multiple files over keeping a single large file, when compatible with language/framework conventions.
@@ -217,6 +218,7 @@ Follow one of two paths based on complexity assessment. Throughout both paths, m
 
 5. **Run tests and verify**:
    - Run the full test suite (or at minimum, all tests related to the current task and its component).
+   - Wait for actual output before logging results. An approval prompt, permission denial, interrupted command or zero discovered tests is not a pass. Never pre-fill a test outcome or conclusion. Record the observed test count and failures, and distinguish component coverage from end-to-end coverage.
    - Record each verification attempt as a `[TEST]` entry with the command or manual scenario, actual outcome, and evidence. **All required checks must pass** before the task can be considered complete. If a required check fails, cannot run, or is skipped, record that outcome and leave the task incomplete.
    - If tests fail, analyze the failure, fix the issue, and re-run.
    - If after **3 consecutive fix-and-rerun iterations** tests still fail, **stop** — explain to the user what is failing, what you have tried, and ask how they want to proceed (continue debugging, adjust the approach, simplify the tests, or skip and mark the task as blocked).
@@ -232,6 +234,8 @@ Follow one of two paths based on complexity assessment. Throughout both paths, m
 8. **Update status**: Once verification passes, re-read the task row to reconcile any intervening changes, set its Status to `Done`, and update the `Updated` column with today's date in `tasks.md`. Recalculate progress from the resulting task rows in the same operation.
 
 9. **Propagate artifact statuses**: completing a task can complete upstream Specification artifacts. Check and apply, following the lifecycles in `1-spec/SDLC.spec.md`:
+
+   Before changing an artifact, list its linked task IDs and current statuses from every component section in the log. For example, if API is Done and web is Todo for the same requirement, leave the requirement Approved even if every API test passed. Reopen the file and index after any change and verify that the statuses match.
 
    1. **Requirements** — for each requirement linked in this task's `Req` column: scan the whole Task Table for tasks linking the same requirement. If the requirement has `Status: Approved` and all its linked tasks are `Done` (ignoring `Cancelled` and `Decomposed` ones — but at least one must be `Done`: a requirement whose linked tasks were all cancelled or decomposed has not been implemented), set its Status to `Implemented`.
    2. **User stories** — for each user story whose derived requirements include a requirement flipped in the previous step: if the story has `Status: Approved` and all its derived requirements are `Implemented`, set its Status to `Implemented`.

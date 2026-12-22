@@ -108,7 +108,7 @@ For each workflow below use the specified slug under `.sdlc/workflows/`. Compare
 |---|---|---|---|---|
 | [x] | T19 | — | Implement `tests/check_framework.py` and fixture tests. Check links, skill metadata, target parity, state uniqueness, component discovery, reserved names, manifest coverage and stale paths. Run in fork CI on branch pushes and pull requests with read-only permissions. | A clean export passes. Each deliberate corruption fails with a path and reason. Exclude historical examples and old-version fixtures from active-path checks. |
 | [x] | T20 | T19 | Write `docs/migration.md` and rehearse the migration and rollback procedure below on each v1 fixture. | Compare inventories and content before and after. Repeat migration reports already migrated without changing files. Conflicting extensions are preserved for review. |
-| [ ] | T21 | T20 | Run native discovery and both handoff scenarios below on fresh project copies using installed Claude Code and Codex clients. | Record client versions, command names, observed results and diffs. Both directions preserve task IDs, decisions, gate outcomes and verification links. |
+| [x] | T21 | T20 | Run native discovery and both handoff scenarios below on fresh project copies using installed Claude Code and Codex clients. | Record client versions, command names, observed results and diffs. Both directions preserve task IDs, decisions, gate outcomes and verification links. |
 | [x] | T22 | T21 | Run the negative cases and a file-only ChatGPT walkthrough. Resolve regressions and repeat affected tests. | Attach redacted evidence. Document any unverified capability and keep its test open. |
 
 **Exit** — Structural checks and live runs have separate evidence. Both agent handoffs and migration rollback pass.
@@ -186,7 +186,7 @@ Append one row per completed or blocked task. Store detailed transcripts outside
 | T18 | 2026-12-22 | Terra | Done | docs/chatgpt.md | text-only exercise requested missing files and produced a scoped patch. Web UI untested. |
 | T19 | 2026-12-22 | Maintainer | Done | 424f40e | CI passed and regression suite expanded. See docs/verification.md. |
 | T20 | 2026-12-22 | Maintainer | Done | 424f40e | migrated four fixtures with repeat, collision and rollback checks. |
-| T21 | 2026-12-22 | Maintainer | Blocked | Verification report | Partial. Codex advanced the Claude specification to Code. Reverse execution stopped. The full return handoff remains unverified. |
+| T21 | 2026-12-22 | Maintainer | Done | [V02 and V03](docs/verification.md) | Claude resumed planning and executed the API task. Codex corrected scope and requirement status. Independent checks passed all 17 sample tests with progress preserved at 1/3. |
 | T22 | 2026-12-22 | Maintainer | Done | Verification report | Negative cases and file-only simulation documented. Conflict handling assessed by walkthrough. |
 | T23 | 2026-12-22 | Terra | Done | Verification report | Manual and scripted adoption exports match. Tagged checkout deferred until publication. |
 | T24 | 2026-12-22 | Maintainer | Done | 424f40e | local release preflight passed. Wrong remote and downstream leftovers rejected. |
