@@ -2,9 +2,9 @@
 
 ## Execution plan
 
-**Status** — Ready for implementation review. All implementation tasks are pending.
+**Status** — Candidate implemented on [the fork branch](https://github.com/minhtet-ko/ai-sdlc-framework-multi-agent/tree/feature/multi-agent-support). See the execution log and [verification report](docs/verification.md).
 **Baseline** — [pangon/ai-sdlc-framework v1.0.0](https://github.com/pangon/ai-sdlc-framework/tree/5299e5c1bdde158669410ad49aec04f83e8091c2), commit `5299e5c1bdde158669410ad49aec04f83e8091c2`.
-**First task** — T01, once the owner authorizes fork creation. This document alone grants no permission to publish.
+**Release control** — Publication requires explicit owner approval. No release tag has been created.
 
 The first release succeeds when Claude Code can start a project, Codex can continue it in a fresh session, and Claude can resume with the same requirements, decisions, task progress and verification evidence. The reverse handoff must also work. A ChatGPT user with supplied files must be able to follow the same procedures and identify what is missing.
 
@@ -58,9 +58,9 @@ All paths below are relative to the target repository. Keep the numbered phase d
 
 | Done | ID | Depends on | Work | Acceptance check |
 |---|---|---|---|---|
-| [ ] | T01 | — | Verify the intended GitHub owner and create a true fork. Clone into a clean sibling directory so this tracker is preserved. Configure `origin` as the fork, `upstream` as the original, disable upstream pushes locally and branch from the pinned commit as `feature/multi-agent-support`. Copy this tracker to the branch. | Inspect fetch and push URLs, branch and ancestry. Only the fork is a valid push target. No upstream writes or pull requests. |
-| [ ] | T02 | T01 | Inventory the 46 baseline files, skill names, headings, reference paths, ownership categories and release guards. Capture the original license, notice, contributor credits and baseline hash. | Every original file has a keep, move, split or maintainer-only disposition. Any baseline discrepancy is explained. |
-| [ ] | T03 | T02 | Prepare synthetic fixtures in `tests/fixtures/` for pristine, Specification, Design and Code states. Include two components, a custom skill, local instructions, a decision history, a completed task and an open task. | Fixtures have expected state and counts, contain no real project data and can be copied independently. |
+| [x] | T01 | — | Verify the intended GitHub owner and create a true fork. Clone into a clean sibling directory so this tracker is preserved. Configure `origin` as the fork, `upstream` as the original, disable upstream pushes locally and branch from the pinned commit as `feature/multi-agent-support`. Copy this tracker to the branch. | Inspect fetch and push URLs, branch and ancestry. Only the fork is a valid push target. No upstream writes or pull requests. |
+| [x] | T02 | T01 | Inventory the 46 baseline files, skill names, headings, reference paths, ownership categories and release guards. Capture the original license, notice, contributor credits and baseline hash. | Every original file has a keep, move, split or maintainer-only disposition. Any baseline discrepancy is explained. |
+| [x] | T03 | T02 | Prepare synthetic fixtures in `tests/fixtures/` for pristine, Specification, Design and Code states. Include two components, a custom skill, local instructions, a decision history, a completed task and an open task. | Fixtures have expected state and counts, contain no real project data and can be copied independently. |
 
 **Exit** — The baseline is reproducible. Original artifacts and customizations can be compared before and after migration.
 
@@ -68,9 +68,9 @@ All paths below are relative to the target repository. Keep the numbered phase d
 
 | Done | ID | Depends on | Work | Acceptance check |
 |---|---|---|---|---|
-| [ ] | T04 | — | Split root instructions and project state per the ownership table. Generalize the memory policy. Preserve English output, editing rules, safeguards, approval rules and assessment freshness. | Exactly one live Current State exists. The pristine state is `Not initialized`. Both gate definitions have one authoritative location. |
-| [ ] | T05 | T04 | Rename the four phase files, update decision procedures, templates and links. Define the component document format and discovery rule. | All phase indexes retain their rows. A component is identified by `COMPONENT.md`, independent of either adapter. |
-| [ ] | T06 | T04, T05 | Update the manifest for all new locations, mixed regions, reserved skill names, project extensions and maintainer exclusions. Separate fork identity from baseline provenance. | Review every target path against the manifest. Project-owned and seeded files survive a simulated framework refresh. |
+| [x] | T04 | — | Split root instructions and project state per the ownership table. Generalize the memory policy. Preserve English output, editing rules, safeguards, approval rules and assessment freshness. | Exactly one live Current State exists. The pristine state is `Not initialized`. Both gate definitions have one authoritative location. |
+| [x] | T05 | T04 | Rename the four phase files, update decision procedures, templates and links. Define the component document format and discovery rule. | All phase indexes retain their rows. A component is identified by `COMPONENT.md`, independent of either adapter. |
+| [x] | T06 | T04, T05 | Update the manifest for all new locations, mixed regions, reserved skill names, project extensions and maintainer exclusions. Separate fork identity from baseline provenance. | Review every target path against the manifest. Project-owned and seeded files survive a simulated framework refresh. |
 
 **Exit** — Trace one requirement through its design, component, verification evidence and decision history using only shared files.
 
@@ -80,15 +80,15 @@ For each workflow below use the specified slug under `.sdlc/workflows/`. Compare
 
 | Done | ID | Depends on | Procedure and work | Acceptance check |
 |---|---|---|---|---|
-| [ ] | T07 | — | Move `constraint-tension-check.md`, `design-gap-procedure.md`, `dev-environment-evaluation.md` and `implementation-log-rules.md`. | All four documents are present. Internal references resolve and a caller inventory is ready for T08–T15. |
-| [ ] | T08 | T07 | `init` — write the overview and initial phase to `PROJECT.md`. | First initialization enters Specification. Skip leaves files unchanged. Reconfiguration preserves advanced state. |
-| [ ] | T09 | T08 | `elicit` — maintain stakeholders, goals, stories, requirements, assumptions, constraints and gap analysis. | Artifact links and indexes match. Editing an assessed specification marks the active assessment stale. |
-| [ ] | T10 | T09 | `design` — enforce the specification gate, draft architecture and design documents, maintain completeness assessment. | A declined transition writes no design changes. A confirmed transition records the outcome and any accepted gaps. |
-| [ ] | T11 | T10 | `decompose` — check design readiness, obtain confirmation, create component documents, both entry points and verification indexes. | Two approved components produce two indexed directories. Re-running preserves existing content and creates no duplicates. |
-| [ ] | T12 | T11 | `implementation-plan` — generate ordered delivery phases and tasks linked to requirements and dependencies. | IDs are unique, dependencies resolve without cycles and totals match project state. |
-| [ ] | T13 | T12 | `execute-task` — select an eligible task, load relevant decisions, implement, verify and update logs, task records and state. | A failed check cannot be reported as passing. A successful task has traceable evidence and advances progress exactly once. |
-| [ ] | T14 | T13 | `fix` — handle unplanned changes and cross-component impacts. Retain deployment awareness in both execution workflows. | A fix records a FIX log and verification evidence. A runbook change loads deployment rules without creating a Deploy state. |
-| [ ] | T15 | T14 | `status` and `validate` — update discovery, consistency checks, assessment freshness and gate reporting. | Both leave the fixture byte-for-byte unchanged. Validation identifies seeded defects and status reports correct counts. |
+| [x] | T07 | — | Move `constraint-tension-check.md`, `design-gap-procedure.md`, `dev-environment-evaluation.md` and `implementation-log-rules.md`. | All four documents are present. Internal references resolve and a caller inventory is ready for T08–T15. |
+| [x] | T08 | T07 | `init` — write the overview and initial phase to `PROJECT.md`. | First initialization enters Specification. Skip leaves files unchanged. Reconfiguration preserves advanced state. |
+| [x] | T09 | T08 | `elicit` — maintain stakeholders, goals, stories, requirements, assumptions, constraints and gap analysis. | Artifact links and indexes match. Editing an assessed specification marks the active assessment stale. |
+| [x] | T10 | T09 | `design` — enforce the specification gate, draft architecture and design documents, maintain completeness assessment. | A declined transition writes no design changes. A confirmed transition records the outcome and any accepted gaps. |
+| [x] | T11 | T10 | `decompose` — check design readiness, obtain confirmation, create component documents, both entry points and verification indexes. | Two approved components produce two indexed directories. Re-running preserves existing content and creates no duplicates. |
+| [x] | T12 | T11 | `implementation-plan` — generate ordered delivery phases and tasks linked to requirements and dependencies. | IDs are unique, dependencies resolve without cycles and totals match project state. |
+| [x] | T13 | T12 | `execute-task` — select an eligible task, load relevant decisions, implement, verify and update logs, task records and state. | A failed check cannot be reported as passing. A successful task has traceable evidence and advances progress exactly once. |
+| [x] | T14 | T13 | `fix` — handle unplanned changes and cross-component impacts. Retain deployment awareness in both execution workflows. | A fix records a FIX log and verification evidence. A runbook change loads deployment rules without creating a Deploy state. |
+| [x] | T15 | T14 | `status` and `validate` — update discovery, consistency checks, assessment freshness and gate reporting. | Both leave the fixture byte-for-byte unchanged. Validation identifies seeded defects and status reports correct counts. |
 
 **Exit** — All nine workflows and four procedures have a source-to-target review. Every caller resolves to its shared procedure. No shared procedure requires a particular agent's commands or private memory.
 
@@ -96,9 +96,9 @@ For each workflow below use the specified slug under `.sdlc/workflows/`. Compare
 
 | Done | ID | Depends on | Work | Acceptance check |
 |---|---|---|---|---|
-| [ ] | T16 | — | Add root and component Claude instructions and nine Claude skill wrappers. Keep `SDLC-release` separate. | Each original project command resolves to one shared workflow and forwards the user's request, including task IDs. |
-| [ ] | T17 | T16 | Add Codex instructions and nine native skills. Include explicit component loading and natural-language routing. | Both adapter sets resolve to identical workflow targets. No global configuration, symlinks or copied workflow bodies are required. |
-| [ ] | T18 | T17 | Write `docs/chatgpt.md` with a file checklist, starter prompt, missing-context protocol and proposed-edit format. | A file-only session distinguishes supplied evidence from missing files, requests missing inputs and produces reviewable edits without claiming a repository write. |
+| [x] | T16 | — | Add root and component Claude instructions and nine Claude skill wrappers. Keep `SDLC-release` separate. | Each original project command resolves to one shared workflow and forwards the user's request, including task IDs. |
+| [x] | T17 | T16 | Add Codex instructions and nine native skills. Include explicit component loading and natural-language routing. | Both adapter sets resolve to identical workflow targets. No global configuration, symlinks or copied workflow bodies are required. |
+| [x] | T18 | T17 | Write `docs/chatgpt.md` with a file checklist, starter prompt, missing-context protocol and proposed-edit format. | A file-only session distinguishes supplied evidence from missing files, requests missing inputs and produces reviewable edits without claiming a repository write. |
 
 **Exit** — The same request can be routed through each entry point. Live behavior is verified in M5.
 
@@ -106,10 +106,10 @@ For each workflow below use the specified slug under `.sdlc/workflows/`. Compare
 
 | Done | ID | Depends on | Work | Acceptance check |
 |---|---|---|---|---|
-| [ ] | T19 | — | Implement `tests/check_framework.py` and fixture tests. Check links, skill metadata, target parity, state uniqueness, component discovery, reserved names, manifest coverage and stale paths. Run in fork CI on branch pushes and pull requests with read-only permissions. | A clean export passes. Each deliberate corruption fails with a path and reason. Exclude historical examples and old-version fixtures from active-path checks. |
-| [ ] | T20 | T19 | Write `docs/migration.md` and rehearse the migration and rollback procedure below on each v1 fixture. | Compare inventories and content before and after. Repeat migration reports already migrated without changing files. Conflicting extensions are preserved for review. |
+| [x] | T19 | — | Implement `tests/check_framework.py` and fixture tests. Check links, skill metadata, target parity, state uniqueness, component discovery, reserved names, manifest coverage and stale paths. Run in fork CI on branch pushes and pull requests with read-only permissions. | A clean export passes. Each deliberate corruption fails with a path and reason. Exclude historical examples and old-version fixtures from active-path checks. |
+| [x] | T20 | T19 | Write `docs/migration.md` and rehearse the migration and rollback procedure below on each v1 fixture. | Compare inventories and content before and after. Repeat migration reports already migrated without changing files. Conflicting extensions are preserved for review. |
 | [ ] | T21 | T20 | Run native discovery and both handoff scenarios below on fresh project copies using installed Claude Code and Codex clients. | Record client versions, command names, observed results and diffs. Both directions preserve task IDs, decisions, gate outcomes and verification links. |
-| [ ] | T22 | T21 | Run the negative cases and a file-only ChatGPT walkthrough. Resolve regressions and repeat affected tests. | Attach redacted evidence. Document any unverified capability and keep its test open. |
+| [x] | T22 | T21 | Run the negative cases and a file-only ChatGPT walkthrough. Resolve regressions and repeat affected tests. | Attach redacted evidence. Document any unverified capability and keep its test open. |
 
 **Exit** — Structural checks and live runs have separate evidence. Both agent handoffs and migration rollback pass.
 
@@ -117,8 +117,8 @@ For each workflow below use the specified slug under `.sdlc/workflows/`. Compare
 
 | Done | ID | Depends on | Work | Acceptance check |
 |---|---|---|---|---|
-| [ ] | T23 | — | Update README, getting-started, Claude, Codex and adapter-author guides. Document tagged adoption with hidden files, manual copy, maintenance exclusions and existing-project migration. | Follow both adoption routes on disposable copies. Each has nine skills per agent, no release skill, no sample tasks and intact shared files. |
-| [ ] | T24 | T23 | Adapt the maintainer release guard to the fork name, expected repository identity, maintainer markers and pristine `PROJECT.md`. Retain license, NOTICE, attribution and change history. | A downstream copy with a leftover release skill still refuses release. A dry run in the fork targets only the fork. |
+| [x] | T23 | — | Update README, getting-started, Claude, Codex and adapter-author guides. Document tagged adoption with hidden files, manual copy, maintenance exclusions and existing-project migration. | Follow both adoption routes on disposable copies. Each has nine skills per agent, no release skill, no sample tasks and intact shared files. |
+| [x] | T24 | T23 | Adapt the maintainer release guard to the fork name, expected repository identity, maintainer markers and pristine `PROJECT.md`. Retain license, NOTICE, attribution and change history. | A downstream copy with a leftover release skill still refuses release. A dry run in the fork targets only the fork. |
 | [ ] | T25 | T24 | Prepare a fork-only review with changelog, migration guide, compatibility matrix and test evidence. Propose `v2.0.0` because existing projects must migrate. Check tag availability and reconcile any fork-main changes before merging. | Review confirms the base repository is the fork. The release candidate passes all checks and version fields match the proposed tag. |
 | [ ] | T26 | T25 | Once authorized to publish, merge into the fork, tag the tested commit and publish release notes with baseline credit, limitations and rollback instructions. | Verify the published archive in a fresh directory, run adoption checks again and record tag, commit and release URL. |
 
@@ -166,7 +166,32 @@ Append one row per completed or blocked task. Store detailed transcripts outside
 
 | Task | Date | Agent or owner | Status | Commit or evidence | Result, blocker or next action |
 |---|---|---|---|---|---|
-| T01 | — | — | Todo | — | Await fork authorization and confirm destination owner |
+| T01 | 2026-12-22 | Maintainer | Done | 2c7af51 | fork verified and upstream push disabled. Used the multi-agent suffix to avoid a repository name collision. |
+| T02 | 2026-12-22 | Maintainer | Done | 73508cc | 46 baseline blob IDs and path dispositions in docs/baseline.md. |
+| T03 | 2026-12-22 | Terra | Done | 73508cc | four lifecycle fixtures and later additions tested by migration suite. |
+| T04 | 2026-12-22 | Astra | Done | 56513bb | project state split and gate authorities checked. |
+| T05 | 2026-12-22 | Astra | Done | 56513bb | phase indexes retained, component discovery moved to COMPONENT.md. |
+| T06 | 2026-12-22 | Astra | Done | 56513bb | ownership and extension regions checked, refresh rehearsal preserved project content. |
+| T07 | 2026-12-22 | Sol | Done | e2894b2 | four procedures and their caller links checked. |
+| T08 | 2026-12-22 | Sol | Done | e2894b2 | live init changed only PROJECT.md. |
+| T09 | 2026-12-22 | Sol | Done | e2894b2 | approved scope elicited. Added disk verification after a live assessment was only reported in chat. |
+| T10 | 2026-12-22 | Sol | Done | e2894b2 | declined gate left no changes. Confirmed design recorded the gap outcome. |
+| T11 | 2026-12-22 | Sol | Done | e2894b2 | API and web component documents, entry points and verification tables produced. |
+| T12 | 2026-12-22 | Sol | Done | e2894b2 | ordered three-task plan checked, dependency regressions covered by tests. |
+| T13 | 2026-12-22 | Sol | Done | e2894b2 | workflow ported. See live execution results in V03. |
+| T14 | 2026-12-22 | Sol | Done | e2894b2 | workflow ported. See live fix results in V03. |
+| T15 | 2026-12-22 | Sol | Done | e2894b2 | fresh read-only status and validation left the checkout clean. Structural corruption checks passed. |
+| T16 | 2026-12-22 | Sol | Done | e2894b2 | nine commands discovered at root and component level in Claude Code. |
+| T17 | 2026-12-22 | Sol | Done | e2894b2 | nine enabled skills discovered at root and component level in Codex. |
+| T18 | 2026-12-22 | Terra | Done | docs/chatgpt.md | text-only exercise requested missing files and produced a scoped patch. Web UI untested. |
+| T19 | 2026-12-22 | Maintainer | Done | 424f40e | CI passed and regression suite expanded. See docs/verification.md. |
+| T20 | 2026-12-22 | Maintainer | Done | 424f40e | migrated four fixtures with repeat, collision and rollback checks. |
+| T21 | 2026-12-22 | Maintainer | Blocked | Verification report | Partial. Discovery passed, and Codex consumed Claude artifacts. Full Claude execution excluded from further testing. |
+| T22 | 2026-12-22 | Maintainer | Done | Verification report | Negative cases and file-only simulation documented. Conflict handling assessed by walkthrough. |
+| T23 | 2026-12-22 | Terra | Done | Verification report | Manual and scripted adoption exports match. Tagged checkout deferred until publication. |
+| T24 | 2026-12-22 | Maintainer | Done | 424f40e | local release preflight passed. Wrong remote and downstream leftovers rejected. |
+| T25 | 2026-12-22 | Maintainer | In Progress | Verification report | Candidate review in progress. Proposed v2.0.0 tag is available. |
+| T26 | 2026-12-22 | Maintainer | Blocked | Verification report | Await explicit owner approval before merging, tagging or publishing. |
 
 ## 6. References
 

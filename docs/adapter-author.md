@@ -1,0 +1,3 @@
+# Writing an adapter
+
+Keep project state and workflow bodies canonical: route each of the nine workflows listed in the [README](../README.md#workflows) to its corresponding `.sdlc/workflows/` file. Load the native entry point, `SDLC.md`, `PROJECT.md`, relevant phase rules, indexes, component files and decisions as the request requires. Forward the user's context and task IDs. Respect gates, sequential writing and reconciliation rules. Do not copy mutable state or workflow bodies into adapter instructions. Test discovery and handoffs in the actual client; static parity checks cannot prove client behavior.
